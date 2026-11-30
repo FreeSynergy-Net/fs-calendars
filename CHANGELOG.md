@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.0.6 (note)
+
+### English
+- `scaffold.toml`: the capability key is `events` (decision C3: `calendars` is the program name, not a capability; key from fs-interfaces `schema/capabilities.txt`, "events | Events | stable | Events (JSCalendar Event)"). Nothing else changed. Written with the help of Claude (Anthropic).
+
+### Deutsch
+- `scaffold.toml`: der Capability-Schlüssel ist `events` (Entscheid C3: `calendars` ist der Programmname, keine Capability; Schlüssel aus fs-interfaces `schema/capabilities.txt`). Sonst unverändert. Mit Hilfe von Claude (Anthropic) geschrieben.
+
 ## 0.0.6
 
 ### English

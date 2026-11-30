@@ -6,7 +6,7 @@ schema = 2
 name = "calendars"
 version = "0.0.6"
 skeleton = "0.1.0"
-capability = "calendars"
+capability = "events"
 categories = ["Office", "Calendar"]
 summary = { en = "Calendar and appointments", de = "Kalender und Termine" }
 description = { en = "Keep appointments as JSCalendar events and show them by month, week, agenda or timeline.", de = "Termine als JSCalendar-Ereignisse führen und nach Monat, Woche, Agenda oder Zeitleiste anzeigen." }
