@@ -91,6 +91,55 @@ trigger = "quick-add"
 source = 1
 command = "event.create"
 
+# Edit/Delete of an appointment: menu of a bar (the delete asks first) and `activate` = edit. Only commands the module `event` declares (event.update
+# takes title, start, end, all-day, location, note; all-day: the end is the LAST day, inclusive; event.delete asks every time). Read against the
+# catalog/commands.json of fs-module-event on main (2c1e9b02, 30.11.2026).
+[[action]]
+elem = "action:menu-event-update"
+at = "block:week/main"
+trigger = "menu"
+source = 1
+command = "event.update"
+
+[[action]]
+elem = "action:menu-event-delete"
+at = "block:week/main"
+trigger = "menu"
+source = 1
+command = "event.delete"
+confirm = "confirm"
+
+[[action]]
+elem = "action:activate-event-update"
+at = "block:week/main"
+trigger = "activate"
+source = 1
+command = "event.update"
+
+[[message]]
+elem = "message:event-update/de"
+key = "event-update"
+lang = "de"
+text = "Bearbeiten"
+
+[[message]]
+elem = "message:event-update/en"
+key = "event-update"
+lang = "en"
+text = "Edit"
+
+[[message]]
+elem = "message:event-delete/de"
+key = "event-delete"
+lang = "de"
+text = "Löschen"
+
+[[message]]
+elem = "message:event-delete/en"
+key = "event-delete"
+lang = "en"
+text = "Delete"
+
 [[view]]
 elem = "view:week"
 view = "week"
