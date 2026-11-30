@@ -70,7 +70,7 @@ elem = "block:month/mini"
 at = "side"
 block = "calendar-grid"
 source = 1
-set = { view = "month" }
+set = { view = "month", variant = "compact" }
 
 [[page.place]]
 elem = "block:month/main"
@@ -90,6 +90,16 @@ text = "calendar-empty-text"
 elem = "block:month/partial"
 at = "partial"
 block = "partial-notice"
+
+# The empty state keeps the month grid standing beside it (the grid is the frame the first appointment lands in); its button makes the first
+# appointment (the module says `event.create` through the `may` of the page; the button shows only when it does). The words are the
+# messages under the key of the command.
+[[action]]
+elem = "action:create-first"
+at = "block:month/empty"
+trigger = "activate"
+source = 1
+command = "event.create"
 
 [[action]]
 elem = "action:1"
@@ -122,6 +132,18 @@ at = "block:month/main"
 trigger = "activate"
 source = 1
 command = "event.update"
+
+[[message]]
+elem = "message:event-create/de"
+key = "event-create"
+lang = "de"
+text = "Termin anlegen"
+
+[[message]]
+elem = "message:event-create/en"
+key = "event-create"
+lang = "en"
+text = "Create event"
 
 [[message]]
 elem = "message:event-update/de"
