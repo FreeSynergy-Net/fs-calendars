@@ -1,6 +1,6 @@
 # forms description of the calendar frontend "calendar-gantt" (C5 draft 25.11.2026, checked and corrected by C2 25.11.2026, workflow frontend-round step check). IMPORT FORM ONLY (ADR 0096 point 6), Format 4.
 # Source: module event (contract name = module name), type Event (JSCalendar Event, ADR 0085), as in C-F1..C-F3; tasks come as a second source later.
-# The block `timeline` binds the form `bars-in-time@^1.0.0` itself (contract `forms=`): the place `source = 1` is all this file says, the rows come as records of the events provider (no binding to write). The events module serves no form for it yet, so the data of the picture are the fixed events of `[sample]`.
+# The block `timeline` binds the form `bars-in-time@^1.0.0` itself (contract `forms=`): the place `source = 1` is all this file says, the rows come as records of the events provider (no binding to write). The module `event` serves the form (`bars-in-time@1.1.0`, its catalog/forms.json at main ff814d68); the data of the pictures here are still the fixed events of `[sample]` (fixture), not a running module.
 # Commands are the contract keys of events (fs-events): event.create, event.update, event.delete. A key that no module serves keeps its control locked ("coming").
 # Menus follow the model (GNOME Calendar 47, dossier kalender/vorbilder/DOSSIER-A): what has no contract command yet is NOT written here (cards in BERICHT-kalender-frontends-check.md).
 # The switch between month, week, agenda and timeline is the frontend switch of the host (as in fs-tasks/forms/README.md, M-004..M-006); the menu "View" lists the view of this description.
@@ -57,7 +57,7 @@ elem = "menu:9"
 kind = "standard-help"
 
 # C-F4 Timeline (optional): bars start..end for tasks with a duration, today line, dependency arrows (relatedTo, RFC 9253). The only one of the three components with forms=["bars-in-time@^1.0.0"] (`timeline`).
-# events serves bars-in-time NOT yet, so the sample below gives the data for pictures; the contract binds the form, the file writes no binding. Pictures of the component: fs-components contract/umbau/bilder/timeline/gantt_*.png (local).
+# the module `event` serves bars-in-time@1.1.0, the sample below gives the data for pictures (fixture); the contract binds the form, the file writes no binding. Pictures of the component: fs-components contract/umbau/bilder/timeline/gantt_*.png (local).
 [[page]]
 elem = "page:gantt"
 page = "gantt"
@@ -75,7 +75,7 @@ elem = "block:gantt/partial"
 at = "partial"
 block = "partial-notice"
 
-# No `[[action]]` here: the block `timeline` has no command slot in the contract (fs-components 08d501d9, `accepts = []`), so a quick-add gesture at it is `slot-unknown` (test `gestures_in_descriptions`). The new event is the menu entry "New" (`event.create`); Edit/Delete (menu, activate) of C-F1..C-F3 are not here for the same reason; card at fs-components: command slots `quick-add`/`menu`/`activate` for `timeline`.
+# No `[[action]]` here: the block `timeline` has no command slot in the contract (fs-components ca9e0b20, `accepts = []`), so a quick-add gesture at it is `slot-unknown` (test `gestures_in_descriptions`). The new event is the menu entry "New" (`event.create`); Edit/Delete (menu, activate) of C-F1..C-F3 are not here for the same reason; card at fs-components: command slots `quick-add`/`menu`/`activate` for `timeline`.
 [[view]]
 elem = "view:gantt"
 view = "gantt"

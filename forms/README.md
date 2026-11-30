@@ -9,4 +9,4 @@ A program is a blueprint plus forms descriptions (ADR 0096). These are **descrip
 | `C-F3-agenda.toml` | `calendar-agenda` | calendar-grid, agenda |
 | `C-F4-zeitleiste.toml` | `calendar-gantt` | timeline |
 
-Until the module `event` serves the form `bars-in-time`, the pictures show the fixed events of `[sample]`.
+The module `event` serves the form `bars-in-time@1.1.0` (its catalog/forms.json, main ff814d68); the pictures still show the fixed events of `[sample]` (fixture), not a running module.

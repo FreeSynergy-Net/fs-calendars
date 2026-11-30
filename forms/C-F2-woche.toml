@@ -1,6 +1,6 @@
 # forms description of the calendar frontend "calendar-week" (C5 draft 25.11.2026, checked and corrected by C2 25.11.2026, workflow frontend-round step check). IMPORT FORM ONLY (ADR 0096 point 6), Format 4.
-# Source: module event (contract name = module name), type Event (JSCalendar Event, ADR 0085): appointments are the area of the events module, tasks come as a second source later (C-F5, C-F6).
-# The block `calendar-grid` binds the form `bars-in-time@^1.1.0` itself (contract `forms=`, slots `items`/`start`/`end`/`label`/`all-day`/`lane`/`color`): the place `source = 1` is all this file says, the rows come as records of the events provider (the host has no binding to write, as with `task-row`). The events module serves no form for it yet, so the data of the picture are the fixed events of `[sample]`.
+# Source: module event (contract name = module name), type Event (JSCalendar Event, ADR 0085): appointments are the area of the module `event`, tasks come as a second source later (C-F5, C-F6).
+# The block `calendar-grid` binds the form `bars-in-time@^1.1.0` itself (contract `forms=`, slots `items`/`start`/`end`/`label`/`all-day`/`lane`/`color`): the place `source = 1` is all this file says, the rows come as records of the events provider (the host has no binding to write, as with `task-row`). The module `event` serves the form (`bars-in-time@1.1.0`, its catalog/forms.json at main ff814d68); the data of the pictures here are still the fixed events of `[sample]` (fixture), not a running module.
 # Commands are the contract keys of events (fs-events): event.create, event.update, event.delete. A key that no module serves keeps its control locked ("coming").
 # Menus follow the model (GNOME Calendar 47, dossier kalender/vorbilder/DOSSIER-A): what has no contract command yet is NOT written here (cards in BERICHT-kalender-frontends-check.md).
 # The switch between month, week, agenda and timeline is the frontend switch of the host (as in fs-tasks/forms/README.md, M-004..M-006); the menu "View" lists the view of this description.
@@ -58,7 +58,7 @@ elem = "menu:9"
 kind = "standard-help"
 
 # C-F2 Week: time axis (hours, parts `gutter`/`hour`), columns per day, all-day row, now line (calendar-grid, place option `view=week`); dragging an entry moves it.
-# drop = event.update (contract key of events). The events module serves it NOT yet as a form command and the channel map of a move in bars-in-time is the module's, not this file's: the control stays locked ("coming"). Card C3.
+# drop = event.update (contract key of events). The module `event` serves event.update, but its map of bars-in-time (main ff814d68) names no `move` channel, and that map is the module's, not this file's: the control stays locked ("coming"). Card C3.
 [[page]]
 elem = "page:week"
 page = "week"
