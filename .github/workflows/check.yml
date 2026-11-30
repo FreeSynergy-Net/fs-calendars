@@ -1,4 +1,4 @@
-# Copy to <repo>/.github/workflows/check.yml - runs fmt, clippy (pedantic), tests and the coding rules on every push.
+# fs-release caller (pinned): checks the data package.
 name: check
 on:
   push:
@@ -9,7 +9,6 @@ permissions:
 
 jobs:
   check:
-    uses: FreeSynergy-Net/fs-release/.github/workflows/check.yml@485f74732ddb90965fafcfa37b6a4f6b473dcc6b
+    uses: FreeSynergy-Net/fs-release/.github/workflows/check.yml@8033f1d1cdc4cd7da83222ea41b5a0d9ea37b6fa
     with:
-      # Software Vulkan (lavapipe) and fonts, as for the other programs with a window (the frontend builds on fs-components).
-      software-gpu: true
+      blueprint: warn

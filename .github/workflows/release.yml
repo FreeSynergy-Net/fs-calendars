@@ -1,8 +1,8 @@
+# Release of the data package fs-calendars on a version tag (fs-release caller, pinned): ONE noarch RPM `fs-people` (kind data, built from scaffold.toml).
+# No binary, no Cargo package: the program is data (forms/, styles/) plus the modules named in scaffold.toml.
 name: release
-# Release of FreeSynergy Calendars on a version tag (fs-release caller, pinned). The window is back with v0.0.5: the tag trigger is on again.
 on:
   push: { tags: ["v*"] }
-  workflow_dispatch:
 permissions:
   contents: write
   id-token: write
@@ -10,16 +10,13 @@ permissions:
   packages: write
 jobs:
   release:
-    uses: FreeSynergy-Net/fs-release/.github/workflows/release.yml@485f74732ddb90965fafcfa37b6a4f6b473dcc6b
+    uses: FreeSynergy-Net/fs-release/.github/workflows/release.yml@8033f1d1cdc4cd7da83222ea41b5a0d9ea37b6fa
     with:
-      # `fs-calendars` holds the server (`fs-calendars serve`), the command line and the starter; `fs-calendars-simple` is the frontend process.
-      binaries: fs-calendars,fs-calendars-simple
-      cargo-package: fs-calendars
+      kind: data
       name: fs-calendars
-      kind: app
-      app-id: net.freesynergy.Calendars
+      binaries: ""
       macos: false
-      windows-targets: ""   # Unix sockets and Unix paths for now
+      windows-targets: ""
     secrets:
       GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
       GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}

@@ -1,0 +1,199 @@
+# forms description of the calendar frontend "calendar-agenda" (C5 draft 25.11.2026, checked and corrected by C2 25.11.2026, workflow frontend-round step check). IMPORT FORM ONLY (ADR 0096 point 6), Format 4.
+# Source: module event (contract name = module name), type Event (JSCalendar Event, ADR 0085): appointments are the area of the events module, tasks come as a second source later (C-F5, C-F6).
+# The block `calendar-grid` binds the form `bars-in-time@^1.1.0` itself (contract `forms=`, slots `items`/`start`/`end`/`label`/`all-day`/`lane`/`color`): the place `source = 1` is all this file says, the rows come as records of the events provider (the host has no binding to write, as with `task-row`). The events module serves no form for it yet, so the data of the picture are the fixed events of `[sample]`.
+# Commands are the contract keys of events (fs-events): event.create, event.update, event.delete. A key that no module serves keeps its control locked ("coming").
+# Menus follow the model (GNOME Calendar 47, dossier kalender/vorbilder/DOSSIER-A): what has no contract command yet is NOT written here (cards in BERICHT-kalender-frontends-check.md).
+# The switch between month, week, agenda and timeline is the frontend switch of the host (as in fs-tasks/forms/README.md, M-004..M-006); the menu "View" lists the view of this description.
+schema = 4
+kind = "frontend"
+id = "calendar-agenda"
+extends = "net.freesynergy.Calendar"
+exec = "fs-forms-run"
+title = "calendar-agenda-title"
+style = "default"
+
+[[requires]]
+elem = "requires:1"
+contract = "event@>=0.0.1, <0.1.0"
+
+# Source 1 = the module `event` (JSCalendar events). "all" = every appointment; the time window is a scope parameter of the source (forms.txt "Range ... NOT a channel"; the module expands series).
+[[source]]
+elem = "source:1"
+n = 1
+contract = "event@>=0.0.1, <0.1.0"
+type = "Event"
+scope = "all"
+
+[[menu]]
+elem = "menu:0"
+kind = "standard-program"
+
+[[menu]]
+elem = "menu:1"
+kind = "menu"
+label = "menu-event"
+
+[[menu.entries]]
+elem = "menu:1.0"
+kind = "command"
+label = "menu-new"
+source = 1
+command = "event.create"
+key = "ctrl+n"
+
+[[menu]]
+elem = "menu:2"
+kind = "menu"
+label = "menu-view"
+
+[[menu.entries]]
+elem = "menu:2.0"
+kind = "view"
+label = "view-agenda"
+view = "agenda"
+key = "alt+3"
+
+[[menu]]
+elem = "menu:9"
+kind = "standard-help"
+
+# C-F3 Agenda: tasks by due date, grouped by day (calendar-grid with place option `view=agenda`; the component `calendar-view` is gone, its agenda is a mode of calendar-grid). The first day of the week comes from the language; the place option `view.week-start=mon..sun` exists in the component but the host does not pass it on yet (`from_set` reads only `view` and `variant`; card).
+# A plain list by due date over rows@1.0.0 would be a frontend of its own (card), not a second place here.
+[[page]]
+elem = "page:agenda"
+page = "agenda"
+frame = "workbench"
+navigation = "single"
+
+[[page.place]]
+elem = "block:agenda/main"
+at = "main"
+block = "calendar-grid"
+source = 1
+set = { view = "agenda" }
+
+[[page.place]]
+elem = "block:agenda/empty"
+at = "empty"
+block = "empty-state"
+title = "calendar-empty-title"
+text = "calendar-empty-text"
+
+[[page.place]]
+elem = "block:agenda/partial"
+at = "partial"
+block = "partial-notice"
+
+[[action]]
+elem = "action:1"
+at = "block:agenda/main"
+trigger = "quick-add"
+source = 1
+command = "event.create"
+
+[[view]]
+elem = "view:agenda"
+view = "agenda"
+
+# "start" is a field of the Event source (by = "field"), no module order.
+[[view.order]]
+elem = "view-order:agenda/1"
+by = "field"
+name = "start"
+descending = false
+
+[[message]]
+elem = "message:calendar-agenda-title/de"
+key = "calendar-agenda-title"
+lang = "de"
+text = "FreeSynergy Kalender: Agenda"
+
+[[message]]
+elem = "message:calendar-agenda-title/en"
+key = "calendar-agenda-title"
+lang = "en"
+text = "FreeSynergy Calendar: agenda"
+
+[[message]]
+elem = "message:menu-event/de"
+key = "menu-event"
+lang = "de"
+text = "Termin"
+
+[[message]]
+elem = "message:menu-event/en"
+key = "menu-event"
+lang = "en"
+text = "Event"
+
+[[message]]
+elem = "message:menu-new/de"
+key = "menu-new"
+lang = "de"
+text = "Neu"
+
+[[message]]
+elem = "message:menu-new/en"
+key = "menu-new"
+lang = "en"
+text = "New"
+
+[[message]]
+elem = "message:menu-view/de"
+key = "menu-view"
+lang = "de"
+text = "Ansicht"
+
+[[message]]
+elem = "message:menu-view/en"
+key = "menu-view"
+lang = "en"
+text = "View"
+
+[[message]]
+elem = "message:view-agenda/de"
+key = "view-agenda"
+lang = "de"
+text = "Agenda"
+
+[[message]]
+elem = "message:view-agenda/en"
+key = "view-agenda"
+lang = "en"
+text = "Agenda"
+
+[[message]]
+elem = "message:calendar-empty-title/de"
+key = "calendar-empty-title"
+lang = "de"
+text = "Keine Termine"
+
+[[message]]
+elem = "message:calendar-empty-title/en"
+key = "calendar-empty-title"
+lang = "en"
+text = "No events"
+
+[[message]]
+elem = "message:calendar-empty-text/de"
+key = "calendar-empty-text"
+lang = "de"
+text = "Lege einen an mit Termin, Neu."
+
+[[message]]
+elem = "message:calendar-empty-text/en"
+key = "calendar-empty-text"
+lang = "en"
+text = "Create one with Event, New."
+
+
+
+# Sample data for pictures and development (--sample-data), never real entries and never written out: the fixed events of the sample of the contract events (fixed source `events.sample`), for November 2026 (the list starts at the fixed now of the data, 16 November, once the host takes it from the set). No count, no seed: the data are the same on every run.
+[sample]
+anchor = { month = "2026-11", zone = "Europe/Berlin" }
+
+[[sample.set]]
+source = 1
+form = "bars-in-time@^1.1.0"
+type = "Event"
+fixed = "events.sample"
