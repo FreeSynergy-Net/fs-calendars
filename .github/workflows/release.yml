@@ -1,4 +1,4 @@
-# Release of the data package fs-calendars on a version tag (fs-release caller, pinned): ONE noarch RPM `fs-people` (kind data, built from scaffold.toml).
+# Release of the data package fs-calendars on a version tag (fs-release caller, pinned): ONE noarch RPM `fs-calendars` (kind data, built from scaffold.toml).
 # No binary, no Cargo package: the program is data (forms/, styles/) plus the modules named in scaffold.toml.
 name: release
 on:

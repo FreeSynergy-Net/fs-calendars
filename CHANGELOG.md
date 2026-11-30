@@ -1,21 +1,28 @@
 # Changelog
 
-## 0.0.6 (note)
-
-### English
-- `scaffold.toml`: the capability key is `events` (decision C3: `calendars` is the program name, not a capability; key from fs-interfaces `schema/capabilities.txt`, "events | Events | stable | Events (JSCalendar Event)"). Nothing else changed. Written with the help of Claude (Anthropic).
-
-### Deutsch
-- `scaffold.toml`: der Capability-Schlüssel ist `events` (Entscheid C3: `calendars` ist der Programmname, keine Capability; Schlüssel aus fs-interfaces `schema/capabilities.txt`). Sonst unverändert. Mit Hilfe von Claude (Anthropic) geschrieben.
+Version = tag.
 
 ## 0.0.6
 
 ### English
+- `scaffold.toml`: the capability key is `events` (decision C3: `calendars` is the program name, not a capability; key from fs-interfaces `schema/capabilities.txt`, "events | Events | stable | Events (JSCalendar Event)"). Nothing else changed. Written with the help of Claude (Anthropic).
 - Data package (workflow modul-neu/katalog, step P1 of the calendar plan): fs-calendars holds no code any more. Removed: all crates, `Cargo.*`, `.cargo/`, scripts, packaging, todo, conventions. State before: branch `archiv/2026-11-30/pre-data-only` (`e0244e76cdb4129336311dedbc18719051c22cde`).
 - Functions that left: the local event store (fs-objects v5), create/edit/delete/restore/history, iCalendar and JSCalendar import/export, invitations, the provisional window and the command line. They are lifted into the module `event`.
 - `scaffold.toml`: program 0.0.6, modules `event` 0.0.1 and `person` 0.0.3 (RPM requires `fs-module-event >= 0.0.1`, `fs-module-person >= 0.0.3`), type `Event`, four `[[frontend]]` (calendar-month, -week, -agenda, -gantt). `forms/`: C-F1..C-F4 from fs-forms `91b7a499`. CI callers pinned to fs-release `8033f1d1cdc4cd7da83222ea41b5a0d9ea37b6fa`, `release.yml` `kind: data`. Written with the help of Claude (Anthropic).
 
 ### Deutsch
+- `scaffold.toml`: der Capability-Schlüssel ist `events` (Entscheid C3: `calendars` ist der Programmname, keine Capability; Schlüssel aus fs-interfaces `schema/capabilities.txt`). Sonst unverändert. Mit Hilfe von Claude (Anthropic) geschrieben.
 - Daten-Paket (Workflow modul-neu/katalog, Schritt P1 des Kalenderplans): fs-calendars enthält keinen Code mehr. Entfernt: alle Crates, `Cargo.*`, `.cargo/`, Skripte, Packaging, todo, conventions. Stand davor: Branch `archiv/2026-11-30/pre-data-only` (`e0244e76cdb4129336311dedbc18719051c22cde`).
 - Entfallene Funktionen: lokaler Termin-Speicher (fs-objects v5), Anlegen/Bearbeiten/Löschen/Wiederherstellen/Verlauf, iCalendar- und JSCalendar-Import/-Export, Einladungen, das vorläufige Fenster und die Kommandozeile. Sie werden ins Modul `event` gehoben.
 - `scaffold.toml`: Programm 0.0.6, Module `event` 0.0.1 und `person` 0.0.3 (RPM verlangt `fs-module-event >= 0.0.1`, `fs-module-person >= 0.0.3`), Typ `Event`, vier `[[frontend]]`. `forms/`: C-F1..C-F4 aus fs-forms `91b7a499`. CI-Aufrufer auf fs-release `8033f1d1cdc4cd7da83222ea41b5a0d9ea37b6fa` gepinnt, `release.yml` `kind: data`. Mit Hilfe von Claude (Anthropic) geschrieben.
+
+## 0.0.5
+
+- **Window back (C0):** new package `fs-calendars-simple`, the standard frontend. Calendars on the left (all, Private, Work, Family, Holidays), a large title with the shown range, Previous / Today / Next, the choice Month | Week | Day | Agenda, and the view of `calendar-view` from fs-components v0.0.28 (time axis, lanes for overlapping items, all-day bar, today and now marked). German and English (MessageFormat 2). The window shows **example data marked once as a preview** (`mode(capabilities)` drops them when the server offers `appointments`); every menu entry is locked "coming soon". A context menu (right click, menu key, Shift+F10): New appointment here, Edit and Delete locked with their reason, Today. Start page and "What comes". Headless pictures with `--picture`.
+- **Starter:** `fs-calendars` and `fs-calendars app` open the frontend `fs-calendars-simple` next to the program and pass the words and the exit code on (before: "not available", exit 2). A missing frontend is said in German and English, exit 1. The starter starts no server: none speaks appointments yet.
+- **Lock (A4):** `check_lock_sources` strict is red (four libraries with two sources; each binary links exactly one `fs-types` source); the V1+ lift of the core is the next run, before the next calendars release; no `.fs-lock-sources.toml` with `strict = true` until then. / Auf Deutsch: `check_lock_sources` strict ist rot (vier Bibliotheken mit zwei Quellen; jedes Binary linkt genau eine `fs-types`-Quelle); der V1+-Lift des Kerns ist der nächste Lauf, vor dem nächsten calendars-Release; bis dahin keine `.fs-lock-sources.toml` mit `strict = true`.
+- **Look:** a legend line with a dot in the calendar colour for each calendar (the navigation list of the shell cannot colour a dot); Previous/Next as arrows, Today as text, light buttons. / Auf Deutsch: Legendenzeile mit Punkt in der Kalenderfarbe je Kalender (die Navigationsliste der Shell kann keinen Punkt färben); Zurück/Vor als Pfeile, Heute als Text, helle Knöpfe.
+- **Not in this version:** real appointments in the window, create and change, series dialog, calendar tick boxes, mini calendar, keys; see DESIGN, "Window `fs-calendars-simple`".
+- Auf Deutsch: **Fenster zurueck (C0):** neues Paket `fs-calendars-simple`, das Standard-Frontend. Kalender links (Alle, Privat, Arbeit, Familie, Feiertage), grosser Titel mit dem gezeigten Zeitraum, Zurueck / Heute / Vor, Auswahl Monat | Woche | Tag | Terminuebersicht und die Ansicht `calendar-view` aus fs-components v0.0.28 (Zeitachse, Spuren fuer ueberlappende Termine, Ganztagsleiste, heute und jetzt markiert). Deutsch und Englisch (MessageFormat 2). Das Fenster zeigt **Beispieldaten, einmal als Vorschau markiert** (`mode(capabilities)` blendet sie aus, sobald der Server `appointments` anbietet); jeder Menuepunkt ist gesperrt "kommt noch". Ein Kontextmenue (Rechtsklick, Menuetaste, Umschalt+F10): Neuer Termin hier, Bearbeiten und Loeschen gesperrt mit Grund, Zu heute. Startseite und "Was kommt". Bilder ohne Fenster mit `--picture`.
+- Auf Deutsch: **Starter:** `fs-calendars` und `fs-calendars app` oeffnen das Frontend `fs-calendars-simple` neben dem Programm und reichen Woerter und Exit-Code durch (vorher: "nicht verfuegbar", Exit 2). Ein fehlendes Frontend wird deutsch und englisch gesagt, Exit 1. Der Starter startet keinen Server: keiner spricht bisher Termine.
+- Auf Deutsch: **Nicht in dieser Version:** echte Termine im Fenster, Anlegen und Aendern, Serien-Dialog, Haekchen je Kalender, Minikalender, Tasten; siehe DESIGN, "Window `fs-calendars-simple`".
