@@ -5,6 +5,7 @@ Version = tag.
 ## 0.0.6
 
 ### English
+- `forms/`: C-F4 comment names fs-components 1e20720c (byte-identical to fs-forms branch `unreviewed/pin-w23-calendar`, C-F1..C-F3 unchanged).
 - `forms/`: C-F1..C-F4 re-copied byte-identical from fs-forms branch `unreviewed/calendar-p2-r2` (head `a6d223c3edf352bbcbdcd8cc0d358fce2a830dcb`): C-F1 side month compact, create button `event.create` at the empty state (words de+en); C-F4 comment names fs-components 2b90eef3.
 - `forms/`: C-F1..C-F4 re-copied byte-identical from fs-forms branch `unreviewed/calendar-bind` (comments only: the module `event` serves `bars-in-time@1.1.0`; `timeline` has no command slot at fs-components ca9e0b20). Written with the help of Claude (Anthropic).
 - `forms/`: C-F1..C-F4 re-copied byte-identical from fs-forms `dac844d8a81353fcbc0ec487d05abe11fb954098` (calendar actions menu/activate/event.*). Written with the help of Claude (Anthropic).
@@ -14,6 +15,7 @@ Version = tag.
 - `scaffold.toml`: program 0.0.6, modules `event` 0.0.1 and `person` 0.0.3 (RPM requires `fs-module-event >= 0.0.1`, `fs-module-person >= 0.0.3`), type `Event`, four `[[frontend]]` (calendar-month, -week, -agenda, -gantt). `forms/`: C-F1..C-F4 from fs-forms `91b7a499`. CI callers pinned to fs-release `8033f1d1cdc4cd7da83222ea41b5a0d9ea37b6fa`, `release.yml` `kind: data`. Written with the help of Claude (Anthropic).
 
 ### Deutsch
+- `forms/`: C-F4-Kommentar nennt fs-components 1e20720c (byte-gleich zu fs-forms Zweig `unreviewed/pin-w23-calendar`, C-F1..C-F3 unverändert).
 - `forms/`: C-F1..C-F4 byte-gleich neu kopiert aus fs-forms Zweig `unreviewed/calendar-p2-r2` (Kopf `a6d223c3edf352bbcbdcd8cc0d358fce2a830dcb`): C-F1 Seitenmonat compact, Knopf `event.create` am Leerzustand (Wörter de+en); C-F4-Kommentar nennt fs-components 2b90eef3.
 - `forms/`: C-F1..C-F4 byteidentisch aus fs-forms Zweig `unreviewed/calendar-bind` neu kopiert (nur Kommentare: das Modul `event` liefert `bars-in-time@1.1.0`; `timeline` hat bei fs-components ca9e0b20 keinen Befehls-Platz). Mit Hilfe von Claude (Anthropic) geschrieben.
 - `forms/`: C-F1..C-F4 byte-gleich neu aus fs-forms `dac844d8a81353fcbc0ec487d05abe11fb954098` kopiert (Kalender-Aktionen menu/activate/event.*). Mit Hilfe von Claude (Anthropic) geschrieben.

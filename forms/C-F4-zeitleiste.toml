@@ -75,7 +75,7 @@ elem = "block:gantt/partial"
 at = "partial"
 block = "partial-notice"
 
-# No `[[action]]` here: the block `timeline` has no command slot in the contract (fs-components 2b90eef3, `accepts = []`), so a quick-add gesture at it is `slot-unknown` (test `gestures_in_descriptions`). The new event is the menu entry "New" (`event.create`); Edit/Delete (menu, activate) of C-F1..C-F3 are not here for the same reason; card at fs-components: command slots `quick-add`/`menu`/`activate` for `timeline`.
+# No `[[action]]` here: the block `timeline` has no command slot in the contract (fs-components 1e20720c, `accepts = []`), so a quick-add gesture at it is `slot-unknown` (test `gestures_in_descriptions`). The new event is the menu entry "New" (`event.create`); Edit/Delete (menu, activate) of C-F1..C-F3 are not here for the same reason; card at fs-components: command slots `quick-add`/`menu`/`activate` for `timeline`.
 [[view]]
 elem = "view:gantt"
 view = "gantt"
