@@ -14,13 +14,13 @@ style = "default"
 
 [[requires]]
 elem = "requires:1"
-contract = "event@>=0.0.1, <0.1.0"
+contract = "event@>=0.0.1, <0.2.0"
 
 # Source 1 = the module `event` (JSCalendar events). "all" = every appointment; the time window is a scope parameter of the source (the module expands series).
 [[source]]
 elem = "source:1"
 n = 1
-contract = "event@>=0.0.1, <0.1.0"
+contract = "event@>=0.0.1, <0.2.0"
 type = "Event"
 scope = "all"
 

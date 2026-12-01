@@ -16,23 +16,26 @@ version = "0.1"
 id = "0xc52b593007235ae1"
 provides = []
 
+[ci]
+release = "abba487203151a32d186c2295720991d52876b5b"
+
 # Art 1: the module event owns the type Event (JSCalendar Event, RFC 8984). Not in the catalog yet (see report: entry for C3 with E1).
 [[module]]
 name = "event"
 kind = "standard"
-version = "0.0.1"
+version = "0.1.0"
 
 # Art 1: the module person (fs-modules-person) owns the person; the calendar of a person needs it (ensure_own_calendar).
 [[module]]
 name = "person"
 kind = "standard"
-version = "0.0.3"
+version = "0.1.0"
 
 [[type]]
 name = "Event"
 module = "event"
 
-# Frontends: four forms descriptions in forms/ (copied from fs-forms main 91b7a499, forms/calendar/). `standard` is the `id` of the forms file.
+# Frontends: four forms descriptions in forms/ (copied from fs-forms main c679357b, forms/calendar/). `standard` is the `id` of the forms file.
 [[frontend]]
 standard = "calendar-month"
 layout = "forms/C-F1-monat.toml"
