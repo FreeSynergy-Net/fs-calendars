@@ -1,5 +1,5 @@
 # Blueprint of fs-calendars (schema 2, ADR 0099 addendum 2026-11-18). Data-only package (step P1 of the calendar plan, 30.11.2026);
-# the appointment (JSCalendar Event, RFC 8984) is owned by the module event (planned repo fs-module-event); the forms descriptions lie in forms/.
+# the appointment (JSCalendar Event, RFC 8984) is owned by the module event (repo fs-module-event); the forms descriptions lie in forms/.
 schema = 2
 
 [program]
