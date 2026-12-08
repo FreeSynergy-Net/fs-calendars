@@ -10,7 +10,7 @@ permissions:
   packages: write
 jobs:
   release:
-    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/release.yml@2a63db92f5f04c45a3e512978aa65ad78ad143f0
+    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/release.yml@2cd8e9541b3b1376d0c60b35258d37f700df5145
     with:
       kind: data
       name: fs-calendars
