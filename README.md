@@ -2,8 +2,8 @@
 
 fs-calendars is a **data package**: it holds no program code. Appointments are served by the module `event` (repo `fs-module-event`, owner of the JSCalendar `Event`, RFC 8984); the person comes from the module `person`. The program is the description of how to show them.
 
-- `scaffold.toml` – the blueprint: program `calendars`, modules `event` (0.1.0) and `person` (0.1.0), type `Event`, four frontends.
-- `forms/` – the frontends as forms descriptions: month, week, agenda, timeline (copied from fs-kernel-forms main `ec2acd7b5b3677714b84fa096addb143a014e4e4`, `forms/calendar/`); the month is the recommended one; see `forms/README.md`.
+- `scaffold.toml` – the blueprint: program `calendars`, modules `event` (0.3.0) and `person` (0.4.0), type `Event`, four frontends.
+- `forms/` – the frontends as forms descriptions: month, week, agenda, timeline (byte-identical to fs-kernel-forms main `361ea8865ed29c25d78a8cc85e15030c4bca1e31`, `forms/calendar/`); the month is the recommended one; see `forms/README.md`.
 
 The package is one noarch RPM `fs-calendars` (`fs-blueprint package rpm`, built by CI on a tag). It requires the host (`fs-starter`), `fs-module-event`, `fs-module-person` and `freesynergy-filesystem`.
 
@@ -19,4 +19,4 @@ Written with the help of Claude (Anthropic).
 
 ## State
 
-Not released (no tag). The forms need the module `event` with contract 0.2.0, which is not released yet. The forms bind the calendar menu and the calendar select. Switching frontends inside the window is not possible yet, and the settings window is not bound yet.
+Not released (no tag). It needs the releases of `event` 0.3.0 (contract 0.2.0) and `person` 0.4.0, and a starter that compares the forms' range with `contract_version`; none of these is released yet. The forms bind the calendar menu and the calendar select. Switching frontends inside the window is not possible yet, and the settings window is not bound yet.
