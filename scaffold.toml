@@ -19,7 +19,7 @@ id = "0xc52b593007235ae1"
 provides = []
 
 [ci]
-release = "2cd8e9541b3b1376d0c60b35258d37f700df5145"
+release = "5e9f6cf3db59d2fa5b7935977055baf25d60c63b"
 
 # Art 1: the module event owns the type Event (JSCalendar Event, RFC 8984). `version` is the package floor: event 0.3.0 carries `contract_version` 0.2.0 (the forms ask for `event@>=0.2.0, <0.3.0`).
 [[module]]

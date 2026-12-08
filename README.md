@@ -19,4 +19,4 @@ Written with the help of Claude (Anthropic).
 
 ## State
 
-Not released (no tag). `event` 0.3.0 (contract 0.2.0) and `person` 0.4.0 are released on GitHub but not yet in the package repository. It also needs a starter release that compares the forms' range with `contract_version` (`fs-starter` after 0.0.15; the change is on its main branch). The forms bind the calendar menu and the calendar select. Switching frontends inside the window is not possible yet, and the settings window is not bound yet.
+Version 0.0.6 needs `fs-starter` 0.0.16 (it compares the forms' range with `contract_version`), `event` 0.3.0 (contract 0.2.0) and `person` 0.4.0. Installed, it is started with the command `fs-calendars`. The forms bind the calendar menu and the calendar select. Switching frontends inside the window is not possible yet, and the settings window is not bound yet.
