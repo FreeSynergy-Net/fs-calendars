@@ -9,6 +9,7 @@ skeleton = "0.1.0"
 capability = "events"
 categories = ["Office", "Calendar"]
 "fs:link" = "*=linked,process"
+starter_min = "0.0.16"
 summary = { en = "Calendar and appointments", de = "Kalender und Termine" }
 description = { en = "Keep appointments as JSCalendar events and show them by month, week, agenda or timeline.", de = "Termine als JSCalendar-Ereignisse führen und nach Monat, Woche, Agenda oder Zeitleiste anzeigen." }
 
@@ -18,7 +19,7 @@ id = "0xc52b593007235ae1"
 provides = []
 
 [ci]
-release = "abba487203151a32d186c2295720991d52876b5b"
+release = "a96970db34ad733bfbfc41c5ee8a86d21748be05"
 
 # Art 1: the module event owns the type Event (JSCalendar Event, RFC 8984). `version` is the package floor: event 0.3.0 carries `contract_version` 0.2.0 (the forms ask for `event@>=0.2.0, <0.3.0`).
 [[module]]
