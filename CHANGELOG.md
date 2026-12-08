@@ -5,7 +5,7 @@ Version = tag.
 ## 0.0.6
 
 ### English
-- CI pins (`uses:` and `[ci] release`) raised to fs-tool-release `a96970db34ad733bfbfc41c5ee8a86d21748be05`, which knows `"fs:link"`; `[program] starter_min = "0.0.16"` (the package asks for `fs-starter >= 0.0.16`, not released as of 08.12.2026). Written with the help of Claude Sonnet 5.5 (Anthropic).
+- CI pins (`uses:` and `[ci] release`) raised to fs-tool-release `89420ae7a1891d8f0de759370d4db0c0eaae4c95`, which knows `"fs:link"`; `[program] starter_min = "0.0.16"` (the package asks for `fs-starter >= 0.0.16`, not released as of 08.12.2026). Written with the help of Claude Sonnet 5.5 (Anthropic).
 - `scaffold.toml`: `[program] "fs:link" = "*=linked,process"` (the standalone program links every module; a module may still run as its own process). Written with the help of Claude Sonnet 5.5 (Anthropic).
 - No data migration: data of 0.0.5 is not taken over and may be overwritten.
 - Switching frontends inside the window is not possible yet.
@@ -22,7 +22,7 @@ Version = tag.
 - `scaffold.toml`: program 0.0.6, modules `event` 0.0.1 and `person` 0.0.3 (RPM requires `fs-module-event >= 0.0.1`, `fs-module-person >= 0.0.3`), type `Event`, four `[[frontend]]` (calendar-month, -week, -agenda, -gantt). `forms/`: C-F1..C-F4 from fs-forms `91b7a499`. CI callers pinned to fs-release `8033f1d1cdc4cd7da83222ea41b5a0d9ea37b6fa`, `release.yml` `kind: data`. Written with the help of Claude (Anthropic).
 
 ### Deutsch
-- CI-Pins (`uses:` und `[ci] release`) auf fs-tool-release `a96970db34ad733bfbfc41c5ee8a86d21748be05` angehoben, das `"fs:link"` kennt; `[program] starter_min = "0.0.16"` (das package verlangt `fs-starter >= 0.0.16`, Stand 08.12.2026 nicht veröffentlicht). Mit Hilfe von Claude Sonnet 5.5 (Anthropic) geschrieben.
+- CI-Pins (`uses:` und `[ci] release`) auf fs-tool-release `89420ae7a1891d8f0de759370d4db0c0eaae4c95` angehoben, das `"fs:link"` kennt; `[program] starter_min = "0.0.16"` (das package verlangt `fs-starter >= 0.0.16`, Stand 08.12.2026 nicht veröffentlicht). Mit Hilfe von Claude Sonnet 5.5 (Anthropic) geschrieben.
 - `scaffold.toml`: `[program] "fs:link" = "*=linked,process"` (das alleinstehende Programm linkt jedes module; ein module darf weiterhin als eigener Prozess laufen). Mit Hilfe von Claude Sonnet 5.5 (Anthropic) geschrieben.
 - Keine Datenübernahme: Daten von 0.0.5 werden nicht übernommen und dürfen überschrieben werden.
 - Das Wechseln des Frontends im Fenster geht noch nicht.
