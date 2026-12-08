@@ -1,0 +1,146 @@
+# forms description of the calendar frontend "calendar-due" (C-F5): the due dates of tasks, from the module planning, as a calendar (agenda; the grid switches to month, week, day). IMPORT FORM ONLY (ADR 0096 point 6), format 4.
+# A frontend of its own because one block draws ONE source: due dates cannot be laid into the month of the appointments yet, and the host draws no two blocks side by side yet.
+# Read only: no `[[action]]` and no command in the menu; tasks are changed in the program tasks. Only tasks with `due` come (form bars-in-time of planning), of every board (`scope = "all"`).
+schema = 4
+kind = "frontend"
+id = "calendar-due"
+extends = "net.freesynergy.Calendars"
+exec = "fs-forms-run"
+title = "calendar-due-title"
+style = "default"
+
+[[requires]]
+elem = "requires:1"
+contract = "planning@>=0.1.2, <0.2.0"
+
+[[source]]
+elem = "source:1"
+n = 1
+contract = "planning@>=0.1.2, <0.2.0"
+type = "Task"
+scope = "all"
+
+[[menu]]
+elem = "menu:0"
+kind = "standard-program"
+
+[[menu]]
+elem = "menu:2"
+kind = "menu"
+label = "menu-view"
+
+[[menu.entries]]
+elem = "menu:2.0"
+kind = "view"
+label = "view-due"
+view = "due"
+
+[[menu]]
+elem = "menu:9"
+kind = "standard-help"
+
+[[page]]
+elem = "page:due"
+page = "due"
+frame = "workbench"
+navigation = "single"
+
+[[page.place]]
+elem = "block:due/main"
+at = "main"
+block = "calendar-grid"
+source = 1
+set = { view = "agenda" }
+
+[[page.place]]
+elem = "block:due/empty"
+at = "empty"
+block = "empty-state"
+title = "calendar-due-empty-title"
+text = "calendar-due-empty-text"
+
+[[page.place]]
+elem = "block:due/partial"
+at = "partial"
+block = "partial-notice"
+
+[[view]]
+elem = "view:due"
+view = "due"
+
+[[view.order]]
+elem = "view-order:due/1"
+by = "field"
+name = "start"
+descending = false
+
+[[message]]
+elem = "message:calendar-due-title/de"
+key = "calendar-due-title"
+lang = "de"
+text = "FreeSynergy Kalender: fällige Aufgaben"
+
+[[message]]
+elem = "message:calendar-due-title/en"
+key = "calendar-due-title"
+lang = "en"
+text = "FreeSynergy Calendar: due tasks"
+
+[[message]]
+elem = "message:menu-view/de"
+key = "menu-view"
+lang = "de"
+text = "Ansicht"
+
+[[message]]
+elem = "message:menu-view/en"
+key = "menu-view"
+lang = "en"
+text = "View"
+
+[[message]]
+elem = "message:view-due/de"
+key = "view-due"
+lang = "de"
+text = "Fällige Aufgaben"
+
+[[message]]
+elem = "message:view-due/en"
+key = "view-due"
+lang = "en"
+text = "Due tasks"
+
+[[message]]
+elem = "message:calendar-due-empty-title/de"
+key = "calendar-due-empty-title"
+lang = "de"
+text = "Keine fälligen Aufgaben"
+
+[[message]]
+elem = "message:calendar-due-empty-title/en"
+key = "calendar-due-empty-title"
+lang = "en"
+text = "No due tasks"
+
+[[message]]
+elem = "message:calendar-due-empty-text/de"
+key = "calendar-due-empty-text"
+lang = "de"
+text = "Aufgaben mit Fälligkeit erscheinen hier."
+
+[[message]]
+elem = "message:calendar-due-empty-text/en"
+key = "calendar-due-empty-text"
+lang = "en"
+text = "Tasks with a due date appear here."
+
+# Made-up tasks with a due day for pictures and development (--sample-data), never real entries and never written out.
+[sample]
+anchor = { month = "2026-11", zone = "Europe/Berlin" }
+
+[[sample.set]]
+source = 1
+form = "bars-in-time@^1.1.0"
+type = "Task"
+count = 6
+cases = [ { case = "all-day", times = 6 } ]

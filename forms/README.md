@@ -8,5 +8,8 @@ A program is a blueprint plus forms descriptions (ADR 0096). These are **descrip
 | `C-F2-woche.toml` | `calendar-week` | calendar-grid, week |
 | `C-F3-agenda.toml` | `calendar-agenda` | calendar-grid, agenda |
 | `C-F4-zeitleiste.toml` | `calendar-gantt` | timeline |
+| `C-F5-due.toml` | `calendar-due` | calendar-grid, agenda: due dates of tasks (module `planning`, read only) |
+
+`C-F5-due.toml` is written here, not copied from fs-kernel-forms.
 
 The module `event` serves the form `bars-in-time@1.1.0` (its catalog/forms.json, main ff814d68); pictures made from `[sample]` (fixture) show fixed events, not a running module.

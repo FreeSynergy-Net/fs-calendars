@@ -32,9 +32,19 @@ name = "person"
 kind = "standard"
 version = "0.4.0"
 
+# The module planning (fs-module-planning) owns the task; the month shows its due dates read only. Floor 0.6.0: the first package that serves `bars-in-time` from `due` (not released yet).
+[[module]]
+name = "planning"
+kind = "standard"
+version = "0.6.0"
+
 [[type]]
 name = "Event"
 module = "event"
+
+[[type]]
+name = "Task"
+module = "planning"
 
 # Frontends: four forms descriptions in forms/ (byte-identical to fs-kernel-forms main 361ea886, forms/calendar/). `standard` is the `id` of the forms file. `recommended`: the program package carries `Recommends:` this frontend package.
 [[frontend]]
@@ -56,4 +66,10 @@ covers = "all"
 [[frontend]]
 standard = "calendar-gantt"
 layout = "forms/C-F4-zeitleiste.toml"
+covers = "all"
+
+# Due dates of tasks (module planning), read only; a frontend of its own until one view can take several sources.
+[[frontend]]
+standard = "calendar-due"
+layout = "forms/C-F5-due.toml"
 covers = "all"

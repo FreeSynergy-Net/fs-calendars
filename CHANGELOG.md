@@ -5,6 +5,7 @@ Version = tag.
 ## 0.0.6
 
 ### English
+- New frontend `calendar-due`: the due dates of tasks from the module `planning` (every board) as a read-only calendar; `scaffold.toml` module `planning` 0.6.0, type `Task`. planning 0.6.0 is not released, so not tagged. Written with the help of Claude Sonnet 5.5 (Anthropic).
 - `scaffold.toml`: `[program] "fs:link" = "*=linked,process"` (the standalone program links every module; a module may still run as its own process). Written with the help of Claude Sonnet 5.5 (Anthropic).
 - No data migration: data of 0.0.5 is not taken over and may be overwritten.
 - Switching frontends inside the window is not possible yet.
@@ -21,6 +22,7 @@ Version = tag.
 - `scaffold.toml`: program 0.0.6, modules `event` 0.0.1 and `person` 0.0.3 (RPM requires `fs-module-event >= 0.0.1`, `fs-module-person >= 0.0.3`), type `Event`, four `[[frontend]]` (calendar-month, -week, -agenda, -gantt). `forms/`: C-F1..C-F4 from fs-forms `91b7a499`. CI callers pinned to fs-release `8033f1d1cdc4cd7da83222ea41b5a0d9ea37b6fa`, `release.yml` `kind: data`. Written with the help of Claude (Anthropic).
 
 ### Deutsch
+- Neues frontend `calendar-due`: die Fälligkeiten der Aufgaben aus dem module `planning` (alle boards) als nur lesbarer Kalender; `scaffold.toml` module `planning` 0.6.0, Typ `Task`. planning 0.6.0 ist nicht veröffentlicht, darum nicht getaggt. Mit Hilfe von Claude Sonnet 5.5 (Anthropic) geschrieben.
 - `scaffold.toml`: `[program] "fs:link" = "*=linked,process"` (das alleinstehende Programm linkt jedes module; ein module darf weiterhin als eigener Prozess laufen). Mit Hilfe von Claude Sonnet 5.5 (Anthropic) geschrieben.
 - Keine Datenübernahme: Daten von 0.0.5 werden nicht übernommen und dürfen überschrieben werden.
 - Das Wechseln des Frontends im Fenster geht noch nicht.
