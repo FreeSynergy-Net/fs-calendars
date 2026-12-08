@@ -384,3 +384,9 @@ source = 1
 form = "bars-in-time@^1.1.0"
 type = "Event"
 fixed = "events.sample"
+
+[[sample.set]]
+source = 2
+form = "rows@^1.0.0"
+type = "Calendar"
+fixed = "calendars.sample"
