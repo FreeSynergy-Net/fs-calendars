@@ -4,7 +4,7 @@ schema = 2
 
 [program]
 name = "calendars"
-version = "0.0.6"
+version = "0.0.7"
 skeleton = "0.1.0"
 capability = "events"
 categories = ["Office", "Calendar"]

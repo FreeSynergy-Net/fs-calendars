@@ -2,6 +2,14 @@
 
 Version = tag.
 
+## 0.0.7
+
+### English
+- 0.0.6 was tagged but never released: its release run did not start, because `release.yml` did not grant `actions: read`. The permission is added; 0.0.7 is the first release with everything listed under 0.0.6. Written with the help of Claude Sonnet 5.5 (Anthropic).
+
+### Deutsch
+- 0.0.6 wurde getaggt, aber nie veröffentlicht: der Release-Lauf startete nicht, weil `release.yml` das Recht `actions: read` nicht gab. Das Recht ist ergänzt; 0.0.7 ist die erste Veröffentlichung mit allem, was unter 0.0.6 steht. Mit Hilfe von Claude Sonnet 5.5 (Anthropic) geschrieben.
+
 ## 0.0.6
 
 ### English
