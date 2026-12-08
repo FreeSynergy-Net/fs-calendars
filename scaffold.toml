@@ -4,14 +4,22 @@ schema = 2
 
 [program]
 name = "calendars"
-version = "0.0.7"
+version = "0.0.8"
 skeleton = "0.1.0"
 capability = "events"
 categories = ["Office", "Calendar"]
 "fs:link" = "*=linked,process"
-starter_min = "0.0.16"
+# 0.0.17 = the R1 fs-starter (forms host with views in one window); not tagged yet.
+starter_min = "0.0.17"
 summary = { en = "Calendar and appointments", de = "Kalender und Termine" }
 description = { en = "Keep appointments as JSCalendar events and show them by month, week, agenda or timeline.", de = "Termine als JSCalendar-Ereignisse führen und nach Monat, Woche, Agenda oder Zeitleiste anzeigen." }
+# The four former view frontends are replaced by the one frontend `calendar`.
+replaces = [
+  { id = "fs-frontend-calendars-calendar-month", below = "0.0.8" },
+  { id = "fs-frontend-calendars-calendar-week", below = "0.0.8" },
+  { id = "fs-frontend-calendars-calendar-agenda", below = "0.0.8" },
+  { id = "fs-frontend-calendars-calendar-gantt", below = "0.0.8" },
+]
 
 [contract]
 version = "0.1"
@@ -37,24 +45,9 @@ version = "0.4.0"
 name = "Event"
 module = "event"
 
-# Frontends: four forms descriptions in forms/ (byte-identical to fs-kernel-forms v0.4.0 14c8d0a9, forms/calendar/). `standard` is the `id` of the forms file. `recommended`: the program package carries `Recommends:` this frontend package.
+# ONE frontend: month, week, day, agenda and timeline are views inside it (forms/calendar.toml, byte-identical to fs-kernel-forms, forms/calendar/). `standard` is the `id` of the forms file. `recommended`: the program package carries `Recommends:` this frontend package.
 [[frontend]]
-standard = "calendar-month"
-layout = "forms/C-F1-monat.toml"
+standard = "calendar"
+layout = "forms/calendar.toml"
 covers = "all"
 recommended = true
-
-[[frontend]]
-standard = "calendar-week"
-layout = "forms/C-F2-woche.toml"
-covers = "all"
-
-[[frontend]]
-standard = "calendar-agenda"
-layout = "forms/C-F3-agenda.toml"
-covers = "all"
-
-[[frontend]]
-standard = "calendar-gantt"
-layout = "forms/C-F4-zeitleiste.toml"
-covers = "all"

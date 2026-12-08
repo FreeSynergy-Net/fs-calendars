@@ -1,0 +1,489 @@
+# forms description of the ONE calendar frontend "calendar": month, week, day, agenda and timeline are its views (`[[view]]`), not frontends. The four former view descriptions are kept in docs/folded-calendar-views/. Base: the month (C5 draft 25.11.2026, checked and corrected by C2 25.11.2026, workflow frontend-round step check). IMPORT FORM ONLY (ADR 0096 point 6), Format 4.
+# Source: module event (contract name = module name), type Event (JSCalendar Event, ADR 0085): appointments are the area of the module `event`, tasks come as a second source later (C-F5, C-F6).
+# The block `calendar-grid` binds the form `bars-in-time@^1.1.0` itself (contract `forms=`, slots `items`/`start`/`end`/`label`/`all-day`/`lane`/`color`): the place `source = 1` is all this file says, the rows come as records of the events provider (the host has no binding to write, as with `task-row`). The module `event` serves the form (`bars-in-time@1.1.0`, its catalog/forms.json at main ff814d68); the data of the pictures here are still the fixed events of `[sample]` (fixture), not a running module.
+# Commands are the contract keys of events (fs-events): event.create, event.update, event.delete. A key that no module serves keeps its control locked ("coming").
+# Menus follow the model (GNOME Calendar 47, dossier kalender/vorbilder/DOSSIER-A): what has no contract command yet is NOT written here (cards in BERICHT-kalender-frontends-check.md).
+# The menu "View" switches the views in the same window; the buttons of the grid switch the same choice. The timeline view draws the block `timeline` at the same place (it has no command slot: "New" stays in the menu). Week: dragging a bar stays "coming" until the module binds `move`.
+schema = 4
+kind = "frontend"
+id = "calendar"
+extends = "net.freesynergy.Calendars"
+exec = "fs-forms-run"
+title = "calendar-title"
+style = "default"
+
+[[requires]]
+elem = "requires:1"
+contract = "event@>=0.2.0, <0.3.0"
+
+# Source 1 = the module `event` (JSCalendar events). "all" = every appointment; the time window is a scope parameter of the source (forms.txt "Range ... NOT a channel"; the module expands series).
+[[source]]
+elem = "source:1"
+n = 1
+contract = "event@>=0.2.0, <0.3.0"
+type = "Event"
+scope = "all"
+
+[[source]]
+elem = "source:2"
+n = 2
+contract = "event@>=0.2.0, <0.3.0"
+type = "Calendar"
+scope = "calendars"
+
+[[menu]]
+elem = "menu:0"
+kind = "standard-program"
+
+[[menu]]
+elem = "menu:1"
+kind = "menu"
+label = "menu-event"
+
+[[menu.entries]]
+elem = "menu:1.0"
+kind = "command"
+label = "menu-new"
+source = 1
+command = "event.create"
+key = "ctrl+n"
+
+[[menu]]
+elem = "menu:2"
+kind = "menu"
+label = "menu-view"
+
+[[menu.entries]]
+elem = "menu:2.0"
+kind = "view"
+label = "view-month"
+view = "month"
+key = "alt+1"
+
+[[menu.entries]]
+elem = "menu:2.1"
+kind = "view"
+label = "view-week"
+view = "week"
+key = "alt+2"
+
+[[menu.entries]]
+elem = "menu:2.2"
+kind = "view"
+label = "view-day"
+view = "day"
+key = "alt+3"
+
+[[menu.entries]]
+elem = "menu:2.3"
+kind = "view"
+label = "view-agenda"
+view = "agenda"
+key = "alt+4"
+
+[[menu.entries]]
+elem = "menu:2.4"
+kind = "view"
+label = "view-gantt"
+view = "gantt"
+key = "alt+5"
+
+# ---- calendar menu (event 0.1.0: calendar.create, calendar.rename, calendar.delete; rename and delete act on the calendar chosen in the select; the host asks before delete: `question` event.ask.calendar-delete)
+[[menu]]
+elem = "menu:cal"
+kind = "menu"
+label = "menu-calendar"
+
+[[menu.entries]]
+elem = "menu:cal.0"
+kind = "command"
+source = 2
+command = "calendar.create"
+
+[[menu.entries]]
+elem = "menu:cal.1"
+kind = "command"
+source = 2
+command = "calendar.rename"
+on = "selected"
+
+[[menu.entries]]
+elem = "menu:cal.2"
+kind = "command"
+source = 2
+command = "calendar.delete"
+on = "selected"
+
+[[menu]]
+elem = "menu:9"
+kind = "standard-help"
+
+# The grid (view of the window): month grid with event blocks (colour bar, title, time), "+N" overflow, mini calendar in the side strip (calendar-grid, place option `view=month`), Today and month navigation are parts of calendar-grid (`toolbar`).
+# Data: appointments (start, duration, whole-day flag) as blocks; colour from `color` of bars-in-time@1.1.0. The switch of the views is the menu "View" and the toolbar of the grid.
+[[page]]
+elem = "page:calendar"
+page = "calendar"
+frame = "workbench"
+navigation = "single"
+
+# Calendar choice (as the board select of tasks): (place `panel`: the single `side` of the month is taken by the mini calendar) the select shows the chosen calendar and lists all calendars of source 2 (a plain dropdown, the first one is chosen at the start, as the board select of tasks); the choice is the scope `calendars` of the page, event.create takes the chosen calendar from it only from event v0.1.1 on (context: calendars; with v0.1.0 the dialog shows a free text field for the calendar, the parameter `calendar` is hidden by its context only from v0.1.1). Source 1 stays `all` (every calendar overlaid in the grid; the module event knows no per-calendar filter yet); the select only chooses where `event.create` writes. The select offers "New calendar" (trigger `create`).
+[[page.place]]
+elem = "block:calendar/calendars"
+at = "panel"
+block = "select"
+source = 2
+set = { scope = "calendars", what = "calendar-what", at-start = "first" }
+
+[[page.place.bind]]
+elem = "binding:calendar/calendars/create/0"
+slot = "create"
+nth = 0
+command = "calendar.create"
+
+[[page.place]]
+elem = "block:calendar/mini"
+at = "side"
+block = "calendar-grid"
+source = 1
+set = { view = "month", variant = "compact" }
+
+[[page.place]]
+elem = "block:calendar/main"
+at = "main"
+block = "calendar-grid"
+source = 1
+
+[[page.place]]
+elem = "block:calendar/empty"
+at = "empty"
+block = "empty-state"
+title = "calendar-empty-title"
+text = "calendar-empty-text"
+
+[[page.place]]
+elem = "block:calendar/partial"
+at = "partial"
+block = "partial-notice"
+
+# The empty state keeps the month grid standing beside it (the grid is the frame the first appointment lands in); its button makes the first
+# appointment (the module says `event.create` through the `may` of the page; the button shows only when it does). The words are the
+# messages under the key of the command.
+[[action]]
+elem = "action:create-first"
+at = "block:calendar/empty"
+trigger = "activate"
+source = 1
+command = "event.create"
+
+# Dragging a bar to another day moves the appointment (as in the week). The control opens when the module `event` binds the channel `move`
+# of bars-in-time to `event.update` in its catalog/forms.json; until then it stays locked ("coming").
+[[action]]
+elem = "action:drop-event-update"
+at = "block:calendar/main"
+trigger = "drop"
+source = 1
+command = "event.update"
+
+[[action]]
+elem = "action:1"
+at = "block:calendar/main"
+trigger = "quick-add"
+source = 1
+command = "event.create"
+
+# Edit/Delete of an appointment: menu of a bar (the delete asks first) and `activate` = edit. Only commands the module `event` declares (event.update
+# takes title, start, end, all-day, location, note; all-day: the end is the LAST day, inclusive; event.delete asks every time). Read against the
+# catalog/commands.json of fs-module-event on main (2c1e9b02, 30.11.2026).
+[[action]]
+elem = "action:menu-event-update"
+at = "block:calendar/main"
+trigger = "menu"
+source = 1
+command = "event.update"
+
+[[action]]
+elem = "action:menu-event-delete"
+at = "block:calendar/main"
+trigger = "menu"
+source = 1
+command = "event.delete"
+confirm = "confirm"
+
+[[action]]
+elem = "action:activate-event-update"
+at = "block:calendar/main"
+trigger = "activate"
+source = 1
+command = "event.update"
+
+[[message]]
+elem = "message:event-create/de"
+key = "event-create"
+lang = "de"
+text = "Termin anlegen"
+
+[[message]]
+elem = "message:event-create/en"
+key = "event-create"
+lang = "en"
+text = "Create event"
+
+[[message]]
+elem = "message:event-update/de"
+key = "event-update"
+lang = "de"
+text = "Bearbeiten"
+
+[[message]]
+elem = "message:event-update/en"
+key = "event-update"
+lang = "en"
+text = "Edit"
+
+[[message]]
+elem = "message:event-delete/de"
+key = "event-delete"
+lang = "de"
+text = "Löschen"
+
+[[message]]
+elem = "message:event-delete/en"
+key = "event-delete"
+lang = "en"
+text = "Delete"
+
+[[view]]
+elem = "view:month"
+view = "month"
+
+[[view]]
+elem = "view:week"
+view = "week"
+
+[[view]]
+elem = "view:day"
+view = "day"
+
+[[view]]
+elem = "view:agenda"
+view = "agenda"
+
+# "start" is a field of the Event source (by = "field"), no module order.
+[[view.order]]
+elem = "view-order:agenda/1"
+by = "field"
+name = "start"
+descending = false
+
+[[view]]
+elem = "view:gantt"
+view = "gantt"
+block = "timeline"
+
+[[message]]
+elem = "message:calendar-title/de"
+key = "calendar-title"
+lang = "de"
+text = "FreeSynergy Kalender"
+
+[[message]]
+elem = "message:calendar-title/en"
+key = "calendar-title"
+lang = "en"
+text = "FreeSynergy Calendar"
+
+[[message]]
+elem = "message:menu-event/de"
+key = "menu-event"
+lang = "de"
+text = "Termin"
+
+[[message]]
+elem = "message:menu-event/en"
+key = "menu-event"
+lang = "en"
+text = "Event"
+
+[[message]]
+elem = "message:menu-new/de"
+key = "menu-new"
+lang = "de"
+text = "Neu"
+
+[[message]]
+elem = "message:menu-new/en"
+key = "menu-new"
+lang = "en"
+text = "New"
+
+[[message]]
+elem = "message:menu-view/de"
+key = "menu-view"
+lang = "de"
+text = "Ansicht"
+
+[[message]]
+elem = "message:menu-view/en"
+key = "menu-view"
+lang = "en"
+text = "View"
+
+[[message]]
+elem = "message:view-month/de"
+key = "view-month"
+lang = "de"
+text = "Monat"
+
+[[message]]
+elem = "message:view-month/en"
+key = "view-month"
+lang = "en"
+text = "Month"
+
+[[message]]
+elem = "message:view-week/de"
+key = "view-week"
+lang = "de"
+text = "Woche"
+
+[[message]]
+elem = "message:view-week/en"
+key = "view-week"
+lang = "en"
+text = "Week"
+
+[[message]]
+elem = "message:view-day/de"
+key = "view-day"
+lang = "de"
+text = "Tag"
+
+[[message]]
+elem = "message:view-day/en"
+key = "view-day"
+lang = "en"
+text = "Day"
+
+[[message]]
+elem = "message:view-agenda/de"
+key = "view-agenda"
+lang = "de"
+text = "Agenda"
+
+[[message]]
+elem = "message:view-agenda/en"
+key = "view-agenda"
+lang = "en"
+text = "Agenda"
+
+[[message]]
+elem = "message:view-gantt/de"
+key = "view-gantt"
+lang = "de"
+text = "Zeitleiste"
+
+[[message]]
+elem = "message:view-gantt/en"
+key = "view-gantt"
+lang = "en"
+text = "Timeline"
+
+[[message]]
+elem = "message:menu-calendar/de"
+key = "menu-calendar"
+lang = "de"
+text = "Kalender"
+
+[[message]]
+elem = "message:menu-calendar/en"
+key = "menu-calendar"
+lang = "en"
+text = "Calendar"
+
+[[message]]
+elem = "message:calendar-create/de"
+key = "calendar-create"
+lang = "de"
+text = "Neuer Kalender"
+
+[[message]]
+elem = "message:calendar-create/en"
+key = "calendar-create"
+lang = "en"
+text = "New calendar"
+
+[[message]]
+elem = "message:calendar-rename/de"
+key = "calendar-rename"
+lang = "de"
+text = "Kalender umbenennen"
+
+[[message]]
+elem = "message:calendar-rename/en"
+key = "calendar-rename"
+lang = "en"
+text = "Rename calendar"
+
+[[message]]
+elem = "message:calendar-delete/de"
+key = "calendar-delete"
+lang = "de"
+text = "Kalender löschen"
+
+[[message]]
+elem = "message:calendar-delete/en"
+key = "calendar-delete"
+lang = "en"
+text = "Delete calendar"
+
+[[message]]
+elem = "message:calendar-what/de"
+key = "calendar-what"
+lang = "de"
+text = "Kalender"
+
+[[message]]
+elem = "message:calendar-what/en"
+key = "calendar-what"
+lang = "en"
+text = "Calendar"
+
+[[message]]
+elem = "message:calendar-empty-title/de"
+key = "calendar-empty-title"
+lang = "de"
+text = "Keine Termine"
+
+[[message]]
+elem = "message:calendar-empty-title/en"
+key = "calendar-empty-title"
+lang = "en"
+text = "No events"
+
+[[message]]
+elem = "message:calendar-empty-text/de"
+key = "calendar-empty-text"
+lang = "de"
+text = "Lege einen an mit Termin, Neu."
+
+[[message]]
+elem = "message:calendar-empty-text/en"
+key = "calendar-empty-text"
+lang = "en"
+text = "Create one with Event, New."
+
+# Sample data for pictures and development (--sample-data), never real entries and never written out: the fixed events of the sample of the contract events (fixed source `events.sample`), for the month of the picture (2026-11). No count, no seed: the data are the same on every run.
+[sample]
+anchor = { month = "2026-11", zone = "Europe/Berlin" }
+
+[[sample.set]]
+source = 1
+form = "bars-in-time@^1.1.0"
+type = "Event"
+fixed = "events.sample"
+
+[[sample.set]]
+source = 2
+form = "rows@^1.0.0"
+type = "Calendar"
+fixed = "calendars.sample"

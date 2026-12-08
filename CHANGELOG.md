@@ -5,6 +5,7 @@ Version = tag.
 ## Unreleased
 
 ### English
+- One frontend `calendar`; month, week, day, agenda and timeline are views inside it. Replaces the four `fs-frontend-calendars-calendar-*` packages. Needs fs-starter 0.0.17. (0.0.8) Written with the help of Claude Sonnet 5.5 (Anthropic).
 - `forms/`: the sample data of all four views name the calendars (`calendars.sample`); C-F1..C-F4 byte-identical to fs-kernel-forms v0.4.0, `14c8d0a9a7e01fbeb278201ce4e7749096e659d8`. A host has this fixed source from fs-forms 0.4.0 on. Written with the help of Claude Sonnet 5.5 (Anthropic).
 
 ### Deutsch
