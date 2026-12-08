@@ -2,6 +2,14 @@
 
 Version = tag.
 
+## Unreleased
+
+### English
+- `forms/`: the sample data of all four views name the calendars (`calendars.sample`); C-F1..C-F4 byte-identical to fs-kernel-forms v0.4.0, `14c8d0a9a7e01fbeb278201ce4e7749096e659d8`. A host has this fixed source from fs-forms 0.4.0 on. Written with the help of Claude Sonnet 5.5 (Anthropic).
+
+### Deutsch
+- `forms/`: die Beispieldaten aller vier Ansichten nennen die Kalender (`calendars.sample`); C-F1..C-F4 byte-gleich zu fs-kernel-forms v0.4.0, `14c8d0a9a7e01fbeb278201ce4e7749096e659d8`. Ein host kennt diese feste Quelle ab fs-forms 0.4.0. Mit Hilfe von Claude Sonnet 5.5 (Anthropic) geschrieben.
+
 ## 0.0.7
 
 ### English

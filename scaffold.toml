@@ -37,7 +37,7 @@ version = "0.4.0"
 name = "Event"
 module = "event"
 
-# Frontends: four forms descriptions in forms/ (byte-identical to fs-kernel-forms main 361ea886, forms/calendar/). `standard` is the `id` of the forms file. `recommended`: the program package carries `Recommends:` this frontend package.
+# Frontends: four forms descriptions in forms/ (byte-identical to fs-kernel-forms v0.4.0 14c8d0a9, forms/calendar/). `standard` is the `id` of the forms file. `recommended`: the program package carries `Recommends:` this frontend package.
 [[frontend]]
 standard = "calendar-month"
 layout = "forms/C-F1-monat.toml"
