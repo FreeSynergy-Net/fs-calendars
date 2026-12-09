@@ -2,8 +2,8 @@
 
 fs-calendars is a **data package**: it holds no program code. Appointments are served by the module `event` (repo `fs-module-event`, owner of the JSCalendar `Event`, RFC 8984); the person comes from the module `person`. The program is the description of how to show them.
 
-- `scaffold.toml` – the blueprint: program `calendars`, modules `event` (0.3.0) and `person` (0.4.0), type `Event`, four frontends.
-- `forms/` – the frontends as forms descriptions: month, week, agenda, timeline (byte-identical to fs-kernel-forms v0.4.0, `14c8d0a9a7e01fbeb278201ce4e7749096e659d8`, `forms/calendar/`); the month is the recommended one; see `forms/README.md`.
+- `scaffold.toml` – the blueprint: program `calendars`, modules `event` (0.4.0) and `person` (0.5.0), type `Event`, one frontend.
+- `forms/` – the one frontend `calendar` as a forms description (`forms/calendar.toml`, byte-identical to fs-kernel-forms v0.5.0, `forms/calendar/`); see `forms/README.md`.
 
 The package is one noarch RPM `fs-calendars` (`fs-blueprint package rpm`, built by CI on a tag). It requires the host (`fs-starter`), `fs-module-event`, `fs-module-person` and `freesynergy-filesystem`.
 
@@ -19,4 +19,4 @@ Written with the help of Claude (Anthropic).
 
 ## State
 
-Version 0.0.8 (prepared, not published; not before `fs-starter` 0.0.18) needs `fs-starter` 0.0.18, `event` 0.3.0 (contract 0.2.0) and `person` 0.4.0 or newer. It has one frontend, `calendar`, with the views month, week, day, agenda and timeline. Installed, it is started with the command `fs-calendars`. The forms bind the calendar menu and the calendar select.
+Version 0.0.8 (prepared, not published; not before `fs-starter` 0.0.18) needs `fs-starter` 0.0.18, `event` 0.4.0 (contract 0.2.0) and `person` 0.5.0 or newer. It has one frontend, `calendar`, with the views month, week, day, agenda and timeline. Installed, it is started with the command `fs-calendars`. The forms bind the calendar menu and the calendar select.
