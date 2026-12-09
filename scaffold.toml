@@ -9,8 +9,8 @@ skeleton = "0.1.0"
 capability = "events"
 categories = ["Office", "Calendar"]
 "fs:link" = "*=linked,process"
-# 0.0.18 = the R1 settings fs-starter (forms host with views in one window); not published before it.
-starter_min = "0.0.18"
+# 0.0.19 = the R1 settings fs-starter (forms host with views in one window); not published before it.
+starter_min = "0.0.19"
 summary = { en = "Calendar and appointments", de = "Kalender und Termine" }
 description = { en = "Keep appointments as JSCalendar events and show them by month, week, agenda or timeline.", de = "Termine als JSCalendar-Ereignisse führen und nach Monat, Woche, Agenda oder Zeitleiste anzeigen." }
 # The four former view frontends are replaced by the one frontend `calendar`.
@@ -29,13 +29,13 @@ provides = []
 [ci]
 release = "5e9f6cf3db59d2fa5b7935977055baf25d60c63b"
 
-# Art 1: the module event owns the type Event (JSCalendar Event, RFC 8984). `version` is the package floor: event 0.4.0 (contract 0.6, the oldest fs-starter 0.0.18 opens) carries `contract_version` 0.2.0 (the forms ask for `event@>=0.2.0, <0.3.0`).
+# Art 1: the module event owns the type Event (JSCalendar Event, RFC 8984). `version` is the package floor: event 0.4.0 (contract 0.6, the oldest fs-starter 0.0.19 opens) carries `contract_version` 0.2.0 (the forms ask for `event@>=0.2.0, <0.3.0`).
 [[module]]
 name = "event"
 kind = "standard"
 version = "0.4.0"
 
-# Art 1: the module person (fs-module-person) owns the person; the calendar of a person needs it (ensure_own_calendar). Floor 0.5.0: contract 0.6, the oldest fs-starter 0.0.18 opens; security floor.
+# Art 1: the module person (fs-module-person) owns the person; the calendar of a person needs it (ensure_own_calendar). Floor 0.5.0: contract 0.6, the oldest fs-starter 0.0.19 opens; security floor.
 [[module]]
 name = "person"
 kind = "standard"
