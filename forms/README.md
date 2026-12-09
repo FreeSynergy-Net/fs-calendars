@@ -1,6 +1,6 @@
 # fs-calendars: forms description of the frontend
 
-A program is a blueprint plus forms descriptions (ADR 0096). This is a **description**, never a frontend crate. It shows appointments of the module `event` (type `Event`, JSCalendar, RFC 8984). Byte-identical to `forms/calendar/calendar.toml` of fs-kernel-forms (branch `unreviewed/views-one-frontend`), format 4; the `contract` lines say `event@>=0.2.0, <0.3.0`.
+A program is a blueprint plus forms descriptions (ADR 0096). This is a **description**, never a frontend crate. It shows appointments of the module `event` (type `Event`, JSCalendar, RFC 8984). Byte-identical to `forms/calendar/calendar.toml` of fs-kernel-forms (tag `v0.5.0`), format 4; the `contract` lines say `event@>=0.2.0, <0.3.0`.
 
 | File | Frontend id (`id` of the file, named in `scaffold.toml`) | Views |
 |---|---|---|

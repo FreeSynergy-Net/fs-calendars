@@ -9,8 +9,8 @@ skeleton = "0.1.0"
 capability = "events"
 categories = ["Office", "Calendar"]
 "fs:link" = "*=linked,process"
-# 0.0.17 = the R1 fs-starter (forms host with views in one window); not tagged yet.
-starter_min = "0.0.17"
+# 0.0.18 = the R1 settings fs-starter (forms host with views in one window); not published before it.
+starter_min = "0.0.18"
 summary = { en = "Calendar and appointments", de = "Kalender und Termine" }
 description = { en = "Keep appointments as JSCalendar events and show them by month, week, agenda or timeline.", de = "Termine als JSCalendar-Ereignisse führen und nach Monat, Woche, Agenda oder Zeitleiste anzeigen." }
 # The four former view frontends are replaced by the one frontend `calendar`.

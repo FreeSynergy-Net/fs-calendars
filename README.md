@@ -19,4 +19,4 @@ Written with the help of Claude (Anthropic).
 
 ## State
 
-Version 0.0.7 needs `fs-starter` 0.0.16 (it compares the forms' range with `contract_version`), `event` 0.3.0 (contract 0.2.0) and `person` 0.4.0. Installed, it is started with the command `fs-calendars`. The forms bind the calendar menu and the calendar select. Switching frontends inside the window is not possible yet, and the settings window is not bound yet. The sample data of the four forms name the fixed source `calendars.sample`, which a host has from fs-forms 0.4.0 on; `fs-starter` 0.0.16 is older.
+Version 0.0.8 (prepared, not published; not before `fs-starter` 0.0.18) needs `fs-starter` 0.0.18, `event` 0.3.0 (contract 0.2.0) and `person` 0.4.0 or newer. It has one frontend, `calendar`, with the views month, week, day, agenda and timeline. Installed, it is started with the command `fs-calendars`. The forms bind the calendar menu and the calendar select.
