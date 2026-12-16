@@ -19,4 +19,4 @@ Written with the help of Claude (Anthropic).
 
 ## State
 
-Version 0.0.9 (working version, only lightly tested, may change) needs `fs-starter` 0.7.0, `event` 0.4.0 (contract 0.2.0) and `person` 0.5.0 or newer. It has one frontend, `calendar`, with the views month, week, day, agenda and timeline. Installed, it is started with the command `fs-calendars`. The forms bind the calendar menu and the calendar select.
+Version 0.0.9 (working version, only lightly tested, may change) needs `fs-starter` 0.7.0, `event` 0.4.0 (contract 0.2.0) and `person` 0.7.2 or newer. Checked only with sample data on fs-starter 0.7.0; not yet run against installed event/person modules. It has one frontend, `calendar`, with the views month, week, day, agenda and timeline. Installed, it is started with the command `fs-calendars`. The forms bind the calendar menu and the calendar select.

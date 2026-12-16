@@ -9,7 +9,7 @@ Version = tag.
 Working version, only lightly tested, may change.
 
 ### English
-- `scaffold.toml`: `starter_min` 0.0.19 -> 0.7.0 (the package asks for `fs-starter >= 0.7.0`); program version 0.0.8 -> 0.0.9. Generated files regenerated. Written with the help of Claude Sonnet 5.5 (Anthropic).
+- `scaffold.toml`: `starter_min` 0.0.19 -> 0.7.0 (the package asks for `fs-starter >= 0.7.0`); program version 0.0.8 -> 0.0.9. Module `person` floor 0.5.0 -> 0.7.2 (as fs-people: first served package of the 0.7 line, AI-read guard on names). Generated files regenerated. Checked only with sample data on fs-starter 0.7.0; not yet run against installed event/person modules. Written with the help of Claude Sonnet 5.5 (Anthropic).
 
 ## 0.0.8 (prepared)
 
