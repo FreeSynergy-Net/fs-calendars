@@ -4,13 +4,13 @@ schema = 2
 
 [program]
 name = "calendars"
-version = "0.0.8"
+version = "0.0.9"
 skeleton = "0.1.0"
 capability = "events"
 categories = ["Office", "Calendar"]
+# 0.7.0 = the oldest fs-starter this package is checked against (forms host with views in one window).
+starter_min = "0.7.0"
 "fs:link" = "*=linked,process"
-# 0.0.19 = the R1 settings fs-starter (forms host with views in one window); not published before it.
-starter_min = "0.0.19"
 summary = { en = "Calendar and appointments", de = "Kalender und Termine" }
 description = { en = "Keep appointments as JSCalendar events and show them by month, week, agenda or timeline.", de = "Termine als JSCalendar-Ereignisse führen und nach Monat, Woche, Agenda oder Zeitleiste anzeigen." }
 # The four former view frontends are replaced by the one frontend `calendar`.

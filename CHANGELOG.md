@@ -4,6 +4,15 @@ Version = tag.
 
 ## Unreleased
 
+## 0.0.9
+
+Working version, only lightly tested, may change.
+
+### English
+- `scaffold.toml`: `starter_min` 0.0.19 -> 0.7.0 (the package asks for `fs-starter >= 0.7.0`); program version 0.0.8 -> 0.0.9. Generated files regenerated. Written with the help of Claude Sonnet 5.5 (Anthropic).
+
+## 0.0.8 (prepared)
+
 ### English
 - (0.0.8) Needs the modules `event` 0.4.0 and `person` 0.5.0 or newer: fs-starter 0.0.19 does not open older ones. Written with the help of Claude Sonnet 5.5 (Anthropic).
 - One frontend `calendar`; month, week, day, agenda and timeline are views inside it. Replaces the four `fs-frontend-calendars-calendar-*` packages. Needs fs-starter 0.0.19; not published before that starter. (0.0.8) `forms/calendar.toml` is byte-identical to fs-kernel-forms v0.5.0. Written with the help of Claude Sonnet 5.5 (Anthropic).
