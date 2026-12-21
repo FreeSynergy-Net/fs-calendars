@@ -12,7 +12,7 @@ categories = ["Office", "Calendar"]
 starter_min = "0.7.0"
 "fs:link" = "*=linked,process"
 summary = { en = "Calendar and appointments", de = "Kalender und Termine" }
-description = { en = "Keep appointments as JSCalendar events and show them by month, week, agenda or timeline.", de = "Termine als JSCalendar-Ereignisse führen und nach Monat, Woche, Agenda oder Zeitleiste anzeigen." }
+description = { en = "Keep your appointments and look at them by month, week, day, agenda or timeline, all in one window. Appointments are stored as standard calendar events. So far it was checked only with sample data, not yet with the installed event module.", de = "Führe deine Termine und sieh sie nach Monat, Woche, Tag, Agenda oder Zeitleiste an, alles in einem Fenster. Die Termine werden als Standard-Kalenderereignisse gespeichert. Bisher nur mit Beispieldaten geprüft, noch nicht mit dem installierten Termin-Modul." }
 # The four former view frontends are replaced by the one frontend `calendar`.
 replaces = [
   { id = "fs-frontend-calendars-calendar-month", below = "0.0.8" },
