@@ -8,3 +8,79 @@ These are the open items for this repo, moved here from the central checklist on
 - [ ] 08.12. catalog/settings.toml of fs-calendars is EMPTY (`setting = []`, read at origin): declare its own settings as data before the in-program settings release (check fs-tasks too)
 - [ ] 08.12. keep the four calendar view descriptions and reference pictures findable when their frontend RPMs are replaced (views merge: move, never delete)
 - [ ] 08.12. (Opus review one-frontend 0a45eff1, non-must) scaffold `description` still says "month, week, agenda or timeline" (no day); CHANGELOG 0.0.8 line has no Deutsch line; forms/README names the branch instead of the forms tag
+- [ ] 21.12. "calendar-week" frontend cannot be stored as chosen; --frontend calendar-week does not fall back and opens no window
+- [ ] 21.12. Acceptance run of the calendar program on the new starter · Date popover, time list and all-day switch checked by hand
+- [ ] 21.12. Acceptance: calendar starts from the channel, with the click path and date proven · Needed before the release is called working.
+- [ ] 21.12. After the calendar tag, check whether the RPM requires "at least 0.1.0" holds · Verify the package dependency.
+- [ ] 21.12. Alias calendar-week to calendar · The calendars program declares the alias so older frontend ids still open
+- [ ] 21.12. All-day toggle missing and all-day edit fails · No all-day control; saving an all-day edit fails with an incomplete-problem text or a bad-arguments error
+- [ ] 21.12. CalDAV and CardDAV together · Both protocols through one shared wrapper
+- [ ] 21.12. Calendar blueprint catalog and CI pins · Add the event 0.3.0 and person 0.4.0 tags to the blueprint catalog and raise the CI pins to a tool release that knows the link key before any tag
+- [ ] 21.12. Calendar branch that makes planning a hard requirement must not land · branch with a hard planning requirement and an unreleased floor stays parked; rework it with planning as recommended
+- [ ] 21.12. Calendar bundle last two old-style pins · Starter pin on forms revision and the calendar workflow pin on the release tool revision are the last old-style pins before the wave; the wave waits until they are done
+- [ ] 21.12. Calendar chain review follow-ups: a test for the channel path of an unanswered gesture at an args slot; unknown word test; time and flag test; say with arguments (dollar name is text substitution); fixture test for the date names blob against components at every pin; changelog wording (AI sentence, old branch name); line-ending rule landed · Review round of the calendar chain landed on main.
+- [ ] 21.12. Calendar chain: person 0.4.0, planning 0.4.0 and event 0.3.0 on rpc 0.5 wait for the coordinated chain and the fs-tasks 0.0.17 release · open
+- [ ] 21.12. Calendar data declares the place module · Declare the place module and the version range in the program data
+- [ ] 21.12. Calendar data package 0.0.6 missing · the installed package is still 0.0.5 with the old code binary; tag only after proof of the calendar in the window
+- [ ] 21.12. Calendar frontends C-F5 and C-F6 show month grid on every page · Day, week, agenda and timeline pages show the month grid without a "not finished" tooltip; toolbar texts show raw keys (calendar.mode.month); toolbar cut off on the right; the C-F6 strip "locked: main" to clarify; no events until step 4b
+- [ ] 21.12. Calendar generated files redone and generator bug · Generated calendar files need regeneration after the final pin; the generator drops binary png and asc patterns from the gitattributes; the release workflow has no regeneration step
+- [ ] 21.12. Calendar later list (KLEINSTER-WEG section 7): Windows, all-day events, drag, trash, interval scope, recurrence and more · Pointer list for the next steps after the smallest way
+- [ ] 21.12. Calendar mode and timeline zoom as objects · one object per view and zoom step
+- [ ] 21.12. Calendar place routing and map data · release 0.0.8 with place routing, then the maps program as data
+- [ ] 21.12. Calendar README and scaffold comments still say "planned repo fs-module-event" and "not in the catalog yet" · Update the texts now that the module exists.
+- [ ] 21.12. Calendar sample data: the picker shows lorem ipsum (no fixed source for Calendar), the pinned "today" date of 16.11 is not shown in the status line, and a busy-day "+28" appears in the pictures
+- [ ] 21.12. Calendar samples branch waits for forms release · the samples branch stays off main until a forms release carries the calendar samples
+- [ ] 21.12. Calendar select label in German window · The calendar select shows the English word "Calendar" in the German window; a translation bug
+- [ ] 21.12. Calendar settings entry skipped · Item e) of the calendar package (settings entry) was skipped and left for later
+- [ ] 21.12. Calendar single source decision (program package) · decision 8e: one source is the program package fs-calendars; forms holds no own copy; move in its own chain with ADR addition 0096 (decision needed)
+- [ ] 21.12. Calendar smallest way: open, month and week view, new, edit and delete of title, date, from-to, place and note, kept after restart · Users are waiting; Linux; evidence is a container run B1
+- [ ] 21.12. Calendar systems library · the calendar-systems library branch is on the registry after the libs release; calendar cards N1 to N4 (name objects, month codes with leap months, traits to an interface crate, second Easter source)
+- [ ] 21.12. Calendar tag v0.0.6 waits for fs-module-event v0.0.1 and the container evidence · The tag must wait for the event module release and the container proof
+- [ ] 21.12. Calendar week and ending rule · whole-day end is exclusive (RFC 5545 and 8984); the tests change; the day-end of a whole-day item is zero minutes
+- [ ] 21.12. Calendar window has no data · The window opens with a red status "data unreachable" because the modules fail; not releasable until the modules work
+- [ ] 21.12. calendar-grid forms use bars-in-time ^1.1.0 · Replaces the calendar-grid part of line 1068 in the calendar program
+- [ ] 21.12. Calendars 0.0.6 release package 10 · the description is prepared (0e442f4) but must not land before event contract 0.2.0 is released; raise event and person floors; release only after click-path acceptance (fresh install and upgrade from 0.0.5, 0, 1 and 2 calendars)
+- [ ] 21.12. Calendars and tasks blank after first start · After first start the calendars and tasks windows show a black screen
+- [ ] 21.12. Calendars and tasks drift check · the generated files differ from the templates for calendars and tasks; the drift check is gated on the starter's release tool work
+- [ ] 21.12. Calendars cannot be created or chosen · No create, rename or delete form for calendars; a new appointment goes silently into the oldest own calendar; only a typed id works
+- [ ] 21.12. Calendars conversion: blueprint, forms description, zero handcode, release
+- [ ] 21.12. Calendars link waits for event, person and starter · the calendars link (6b) needs event 0.3.0 and person 0.4.0 floors, the starter release, and calendars work packages 4, 6 and 7 from the calendars plan; packages 7 and 4 are required
+- [ ] 21.12. Calendars pins generator branch to land after pin round · Branch calendars-pins-gen (10722f1) lands after the pin round in the tool repo
+- [ ] 21.12. Calendars release 0.0.8 and upgrade proof · the calendar release waits for a proof that an upgrade from 0.0.7 keeps stored calendar weeks; then review and tag
+- [ ] 21.12. Calendars task-due description parked · Branch calendars-task-due (9e84ef0) is parked; do not land it; part of the several-sources work (started)
+- [ ] 21.12. Create button missing and menu entry says coming soon · No create button in the empty state; the Event menu entry says coming soon
+- [ ] 21.12. Date placeholder bug not tried in a real window · The calendar date placeholder bug was fixed in components 0.6.3 but not tried in a real window; the checklist line stays open
+- [ ] 21.12. Delete and create shortcuts missing · Delete is missing from the menu bar and the Delete key; creating by right-click on a day and by Ctrl+N does not work
+- [ ] 21.12. Description and changelog wording after review · The program description still lists "month, week, agenda or timeline" (no day view), the changelog 0.0.8 line has no German line, and the forms readme names a branch instead of the forms tag
+- [ ] 21.12. Dialog title shows "Neu" via menu and "Termin anlegen" via button
+- [ ] 21.12. Drag to move sends no command · Dragging an appointment in month or week view sends nothing
+- [ ] 21.12. Empty-database acceptance before tag v0.0.6: host run with the select step and real modules, picture of each step; frontends for calendar rename and delete and calendar choice · Acceptance before the next tag.
+- [ ] 21.12. Event contract events@ becomes event@ with create, update and delete actions and German and English texts · Starter treats the module as the contract, so the name changes to event@
+- [ ] 21.12. Field bug on a real desktop not proven (test ran in sway on Xvfb, software rendering)
+- [ ] 21.12. Fix extends (forms say net.freesynergy.Calendar, generated manifest says net.freesynergy.Calendars); choose the recommended frontend; first data release (0.0.6 data only, unreleased)
+- [ ] 21.12. Format contract for ICS files · Import and export of ICS calendar files should sit behind the format contract, with a loss report taken from the notes; waits until calendars can start
+- [ ] 21.12. Four calendar frontends should be one frontend with views (bug) · Month, week, agenda and timeline are four frontends with copied menus and messages; merge into one frontend with views and drop the other three packages
+- [ ] 21.12. Frontend recommendation, form extends and settings window · The package recommends no frontend; the forms' extends is wrong (no effect today); the settings window is silently not bound
+- [ ] 21.12. fs-calendar: program or library (question 53) · Open point D4: fs-calendar is a program or a library (question 53); the library entry in program-code-legacy.toml is stale (decision needed)
+- [ ] 21.12. Import and export of congress schedules · Check the frab schedule format (MIT licence) as import and export for programme plans
+- [ ] 21.12. Keep calendar view descriptions and pictures · The four calendar view descriptions and their reference pictures must stay findable when the frontend packages are replaced; views are moved, never deleted
+- [ ] 21.12. Lift event floor to event 0.2.x in the same closed release · the calendars range event@<0.2.0 moves to >=0.2.0,<0.3.0
+- [ ] 21.12. Make view switching work from the menu inside one frontend · The menu said the other view (week, month, events, day) was not available while the button below switched it; views are switches inside one frontend, not frontends of their own
+- [ ] 21.12. Month view with due tasks as a second source · the month view takes planning's bars as an additional source; the calendar-due card is dropped
+- [ ] 21.12. Old names in fs-calendars-testdata · The fs-calendars-testdata package (fs-calendar) keeps the old names as a second copy
+- [ ] 21.12. Old singular calendar repository is a stale copy · The old calendar repository with the same four frontends must be marked outdated
+- [ ] 21.12. Optional localDateTime and timeZone types for event start and end · Idea to map start and end to wall-clock types with a time zone
+- [ ] 21.12. Own settings as data · The settings catalog file of fs-calendars is empty; the program should declare its own settings as data before the in-program settings release (fs-tasks needs the same check)
+- [ ] 21.12. Picked date or time does not show in its field until Speichern redraws the form (although stored)
+- [ ] 21.12. Programme plan and timetable as a frontend · Schedule view of rooms by time, on the calendar module, with parent and child appointments for congresses and courses
+- [ ] 21.12. Published 0.0.5 has a hard Requires on the simple calendars package and no virtual Provides; old way
+- [ ] 21.12. Release fs-calendars 0.0.6 · needs click-path acceptance (fresh install and upgrade from 0.0.5, 0/1/2 calendars, channel packages, catalog entry), no data migration, release notes must say frontends cannot yet be switched in the window
+- [ ] 21.12. Release notes backfill and missing styles path · CHANGELOG entries v0.0.3 and v0.0.4 must be filled from the GitHub release notes; release.yml line 2 refers to a styles folder that does not exist
+- [ ] 21.12. Standalone calendars: program link line and empty month hint · Standalone bundle built locally (fs-bundle main 18c5dcdf, description branch calendars-0.0.6-floors d182e10); open: program link line in fs-calendars, the empty month view shows no hint text or button (started)
+- [ ] 21.12. Start-time hint shows raw ISO example; date picker says year-month-day in German · The hint of the start field shows a raw ISO example and the picker's date field shows a German placeholder
+- [ ] 21.12. Subscribe to foreign calendars · Foreign calendars can be subscribed
+- [ ] 21.12. Timeline not reachable and display faults · The window cannot switch to the timeline; a raw hint key shows in the note; the time field is clipped; the week view opens at the wrong time
+- [ ] 21.12. Upgrade from 0.0.5 leaves fs-calendars-simple installed · No obsoletes line, so the old package stays installed
+- [ ] 21.12. Weather at event location · The event detail form gets a weather part that asks the weather module for the event's place and time
+- [ ] 21.12. Week start read by calendars · A settings card: calendars read the week start setting
+- [ ] 21.12. Week, agenda and gantt frontend packages are not pulled by install · layouts are inside fs-calendars
