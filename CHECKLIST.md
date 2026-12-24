@@ -86,3 +86,4 @@ These are the open items for this repo, moved here from the central checklist on
 - [x] 21.12. Week, agenda and gantt frontend packages are not pulled by install · layouts are inside fs-calendars (closed 25.12.2026: outdated: one frontend, the old four are in `replaces`)
 
 - [ ] 25.12. Changelog has no German lines: CHANGELOG.md 0.0.8 to 0.0.10 carry only "### English" (the older Deutsch line is wanted by the review of 08.12.); forms/README.md names a branch instead of the forms tag; release.yml line 2 names a `styles/` folder that does not exist (comment only)
+- [x] 25.12. Local tags v0.1.0 to v0.8.0 (closed 25.12.2026: outdated local tags, never pushed, removed locally 25.12.; names and shas kept in the scratch note of the controller)
