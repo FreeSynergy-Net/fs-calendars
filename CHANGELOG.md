@@ -11,6 +11,9 @@ Working version, only lightly tested, may change.
 ### English
 - Release signed with a purpose: the release workflow is pinned to `fs-tool-release` d2a5b2da, so `packages` 0.3.0 accepts the package. Pin only, no code change in this program. Checked: not run here beyond `fs-blueprint check`; the release itself is not yet run. Written with AI help (Claude Sonnet 5.5).
 
+### Deutsch
+- Release mit einem Zweck signiert: der Release-Workflow ist auf `fs-tool-release` d2a5b2da gepinnt, damit `packages` 0.3.0 das Paket annimmt. Nur Pin, keine Codeänderung in diesem Programm. Geprüft: hier nur `fs-blueprint check` ausgeführt; das Release selbst ist noch nicht gelaufen. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5).
+
 ## 0.0.9
 
 Working version, only lightly tested, may change.
@@ -18,12 +21,20 @@ Working version, only lightly tested, may change.
 ### English
 - `scaffold.toml`: `starter_min` 0.0.19 -> 0.7.0 (the package asks for `fs-starter >= 0.7.0`); program version 0.0.8 -> 0.0.9. Module `person` floor 0.5.0 -> 0.7.2 (as fs-people: first served package of the 0.7 line, AI-read guard on names). Generated files regenerated. Checked only with sample data on fs-starter 0.7.0; not yet run against installed event/person modules. Written with the help of Claude Sonnet 5.5 (Anthropic).
 
+### Deutsch
+- `scaffold.toml`: `starter_min` 0.0.19 -> 0.7.0 (das Paket verlangt `fs-starter >= 0.7.0`); Programmversion 0.0.8 -> 0.0.9. Untergrenze des Moduls `person` 0.5.0 -> 0.7.2 (als fs-people: erstes ausgeliefertes Paket der 0.7-Linie, KI-Lesesperre für Namen). Generierte Dateien neu erzeugt. Nur mit Beispieldaten auf fs-starter 0.7.0 geprüft; noch nicht gegen die installierten Module event/person ausgeführt. Geschrieben mit Hilfe von Claude Sonnet 5.5 (Anthropic).
+
 ## 0.0.8 (prepared)
 
 ### English
 - (0.0.8) Needs the modules `event` 0.4.0 and `person` 0.5.0 or newer: fs-starter 0.0.19 does not open older ones. Written with the help of Claude Sonnet 5.5 (Anthropic).
 - One frontend `calendar`; month, week, day, agenda and timeline are views inside it. Replaces the four `fs-frontend-calendars-calendar-*` packages. Needs fs-starter 0.0.19; not published before that starter. (0.0.8) `forms/calendar.toml` is byte-identical to fs-kernel-forms v0.5.0. Written with the help of Claude Sonnet 5.5 (Anthropic).
 - `forms/`: the sample data of all four views name the calendars (`calendars.sample`); C-F1..C-F4 byte-identical to fs-kernel-forms v0.4.0, `14c8d0a9a7e01fbeb278201ce4e7749096e659d8`. A host has this fixed source from fs-forms 0.4.0 on. Written with the help of Claude Sonnet 5.5 (Anthropic).
+
+### Deutsch
+- (0.0.8) Braucht die Module `event` 0.4.0 und `person` 0.5.0 oder neuer: fs-starter 0.0.19 öffnet ältere nicht. Geschrieben mit Hilfe von Claude Sonnet 5.5 (Anthropic).
+- Ein Frontend `calendar`; Monat, Woche, Tag, Agenda und Zeitleiste sind Ansichten darin. Ersetzt die vier Pakete `fs-frontend-calendars-calendar-*`. Braucht fs-starter 0.0.19; vor diesem Starter nicht veröffentlicht. (0.0.8) `forms/calendar.toml` ist byte-identisch mit fs-kernel-forms v0.5.0. Geschrieben mit Hilfe von Claude Sonnet 5.5 (Anthropic).
+- `forms/`: die Beispieldaten aller vier Ansichten nennen die Kalender (`calendars.sample`); C-F1..C-F4 byte-identisch mit fs-kernel-forms v0.4.0, `14c8d0a9a7e01fbeb278201ce4e7749096e659d8`. Ein Host hat diese feste Quelle ab fs-forms 0.4.0. Geschrieben mit Hilfe von Claude Sonnet 5.5 (Anthropic).
 
 ## 0.0.7
 
