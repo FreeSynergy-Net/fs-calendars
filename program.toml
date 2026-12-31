@@ -1,0 +1,24 @@
+format = "fsp/1"
+role = "program"
+
+# The program file of fs-calendars (format fsp/1, read by fs-format-fsp `parse_program`): the program, the modules it needs and its frontend.
+# Hand-written; it is the one file the installed program is read from: no layout file, no generator.
+
+[program]
+name = "calendars"
+version = "0.1.0"
+title = "calendar-title"
+icon = "calendar"
+
+[[module]]
+name = "event"
+requires = ">=0.5.2, <0.6.0"
+
+[[module]]
+name = "person"
+requires = ">=0.9.1, <0.10.0"
+
+[[frontend]]
+name = "calendar"
+description = "forms/calendar.toml"
+start = true

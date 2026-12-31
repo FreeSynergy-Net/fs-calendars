@@ -4,6 +4,8 @@ Version = tag.
 
 ## Unreleased
 
+- fsf/1 conversion (written with AI help, Claude Sonnet 5.5): the program is read from the hand-written `program.toml` (fsp/1); `scaffold.toml`, `packaging/layout` and the generated workflows are gone; `check.yml` runs the docs-only gates; the frontend file carries the fsf/1 header.
+
 - Changed (AI help, Claude Sonnet 5.5): the floors of the modules the program names move to the released tags: `event` 0.4.0 to 0.5.2 (contract `event` 0.2.0 is unchanged, so `forms/calendar.toml` binds the same range) and `person` 0.7.2 to 0.9.1.
 
 ## 0.0.10

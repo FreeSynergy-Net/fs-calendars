@@ -2,7 +2,7 @@
 
 fs-calendars is a **data package**: it holds no program code. Appointments are served by the module `event` (repo `fs-module-event`, owner of the JSCalendar `Event`, RFC 8984); the person comes from the module `person`. The program is the description of how to show them.
 
-- `scaffold.toml` – the blueprint: program `calendars`, modules `event` (0.4.0) and `person` (0.5.0), type `Event`, one frontend.
+- `program.toml` – the program file (fsp/1): program `calendars`, the modules it needs (event, person) and its frontend.
 - `forms/` – the one frontend `calendar` as a forms description (`forms/calendar.toml`, byte-identical to fs-kernel-forms v0.5.0, `forms/calendar/`); see `forms/README.md`.
 
 The package is one noarch RPM `fs-calendars` (`fs-blueprint package rpm`, built by CI on a tag). It requires the host (`fs-starter`), `fs-module-event`, `fs-module-person` and `freesynergy-filesystem`.
