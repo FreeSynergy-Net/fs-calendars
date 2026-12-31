@@ -35,7 +35,7 @@ name = "event"
 kind = "standard"
 version = "0.5.2"
 
-# Art 1: the module person (fs-module-person) owns the person; the calendar of a person needs it (ensure_own_calendar). Floor 0.7.2 (as fs-people): the first served package of the 0.7 line, brings the AI-read guard on names; security floor.
+# Art 1: the module person (fs-module-person) owns the person; the calendar of a person needs it (ensure_own_calendar). Floor 0.9.1 (the released tag; the 0.7 line brought the AI-read guard on names, the security floor, and stays inside it).
 [[module]]
 name = "person"
 kind = "standard"
