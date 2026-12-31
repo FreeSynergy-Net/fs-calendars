@@ -4,11 +4,9 @@
 # Commands are the contract keys of events (fs-events): event.create, event.update, event.delete. A key that no module serves keeps its control locked ("coming").
 # Menus follow the model (GNOME Calendar 47, dossier kalender/vorbilder/DOSSIER-A): what has no contract command yet is NOT written here (cards in BERICHT-kalender-frontends-check.md).
 # The menu "View" switches the views in the same window; the buttons of the grid switch the same choice. The timeline view draws the block `timeline` at the same place (it has no command slot: "New" stays in the menu). Week: dragging a bar stays "coming" until the module binds `move`.
-schema = 4
-kind = "frontend"
-id = "calendar"
+format = "fsf/1"
+name = "calendar"
 extends = "net.freesynergy.Calendars"
-exec = "fs-forms-run"
 title = "calendar-title"
 style = "default"
 
